@@ -32,8 +32,8 @@ export const EXTERNAL_LINKS = {
   reserveEvent: 'https://claft.keeponlearning.fun/news',
   /** 教育・キャリアブログ（CLAFT HP・別タブ） */
   blog: 'https://claft.keeponlearning.fun/blog',
-  /** 秋のスクールフェスタ参加申し込み（Googleフォーム・別タブ） */
-  schoolFesta: 'https://forms.gle/6oY7gJT1XhenFQEz7',
+  /** Instagram @keepon.labo（別タブ） */
+  instagram: 'https://www.instagram.com/keepon.labo',
   /** Google口コミ投稿画面（別タブ） */
   googleReview: 'https://g.page/r/Ce6ZwKqE6aIVEAE/review',
   /** アプリ改善・ご意見フォーム（Googleフォーム・別タブ） */

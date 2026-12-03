@@ -2186,27 +2186,77 @@
 }
 .lab-yn-banner-arrow { font-size: 17px; font-weight: 700; flex-shrink: 0; color: #df7a00; }
 
-/* 秋のスクールフェスタ参加申し込みバナー（ピンク） */
-.lab-festa-banner {
+/* Instagramバナー（新着ストーリー風の光る輪） */
+.lab-ig-banner {
   display: flex;
   align-items: center;
-  gap: 11px;
-  background: linear-gradient(120deg, #fce7f3, #f9a8d4);
-  border: 1.5px solid #db2777;
-  color: #831843;
+  gap: 14px;
+  background: linear-gradient(120deg, #fff, #fdeaf4 60%, #ffe9d6);
+  border: 1.5px solid #d62976;
+  color: #5b1245;
   border-radius: 16px;
-  padding: 13px 14px;
+  padding: 14px;
   margin-bottom: 15px;
-  box-shadow: 2px 3px 0 #db277766;
+  box-shadow: 2px 3px 0 #d6297666;
   transition: transform 0.12s;
   animation: lab-post-in 0.38s cubic-bezier(0.2, 1, 0.3, 1) both;
 }
-.lab-festa-banner:active { transform: scale(0.985); }
-.lab-festa-banner-icon { font-size: 26px; line-height: 1; flex-shrink: 0; }
-.lab-festa-banner-text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
-.lab-festa-banner-text b { font-size: 14px; font-weight: 700; }
-.lab-festa-banner-text span { font-size: 11.5px; color: #9d174d; line-height: 1.4; }
-.lab-festa-banner-arrow { font-size: 17px; font-weight: 700; flex-shrink: 0; color: #be185d; }
+.lab-ig-banner:active { transform: scale(0.985); }
+.lab-ig-ring {
+  position: relative;
+  isolation: isolate;
+  flex-shrink: 0;
+  width: 62px;
+  height: 62px;
+  display: grid;
+  place-items: center;
+}
+.lab-ig-ring::before,
+.lab-ig-ring::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: 50%;
+  background: conic-gradient(#feda75, #fa7e1e, #d62976, #962fbf, #4f5bd5, #962fbf, #d62976, #feda75);
+  animation: lab-ig-spin 4s linear infinite;
+}
+/* 後ろのぼんやりした光 */
+.lab-ig-ring::before { inset: -3px; filter: blur(7px); opacity: 0.55; }
+.lab-ig-logo { width: 54px; height: 54px; display: grid; place-items: center; border-radius: 50%; background: #fff; }
+/* 横長ロゴの左端（木のマーク）だけを見せる */
+.lab-ig-logo span { width: 34px; height: 35px; background: url('/assets/images/keepon-logo.png') 0 0 / auto 35px no-repeat; }
+.lab-ig-new {
+  position: absolute;
+  left: 50%;
+  bottom: -5px;
+  transform: translateX(-50%);
+  padding: 2px 7px;
+  border: 2px solid #fff;
+  border-radius: 999px;
+  background: #d62976;
+  color: #fff;
+  font-size: 10px;
+  font-weight: 900;
+  line-height: 1.2;
+}
+.lab-ig-body { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 4px; }
+.lab-ig-body b { font-size: 15px; font-weight: 700; }
+.lab-ig-desc { font-size: 11.5px; color: #7a2a5e; line-height: 1.5; }
+.lab-ig-cta {
+  margin-top: 4px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #962fbf, #d62976);
+  color: #fff;
+  font-size: 12.5px;
+  font-weight: 700;
+}
+@keyframes lab-ig-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) {
+  .lab-ig-ring::before,
+  .lab-ig-ring::after { animation: none; }
+}
 
 .yn-page {
   --yn-cream: #fffdf6;
