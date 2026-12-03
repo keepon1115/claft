@@ -1,0 +1,6 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    { "name": "claft-hp", "runtimeExecutable": "npm", "runtimeArgs": ["run", "dev", "--", "--webpack"], "port": 3002 }
+  ]
+}
