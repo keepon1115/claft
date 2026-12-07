@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import Link from 'next/link';
 import { Section } from '@/components/MobileContainer';
 import type { CalendarEvent } from '@/lib/googleCalendar';
 import EventList from './EventList';
@@ -121,6 +122,34 @@ export default function NewsClient({ events, fetchError }: Props) {
           <span aria-hidden="true">📅</span>
           これからの予定
         </h2>
+
+        {/* スクール予定表（授業日・お休み）へのリンク */}
+        <Link
+          href="/news/schedule"
+          style={{
+            display: 'flex',
+            alignItems: 'center',
+            gap: '10px',
+            marginBottom: '16px',
+            padding: '12px 14px',
+            borderRadius: '14px',
+            border: '2px solid var(--ink-900)',
+            boxShadow: '0 3px 0 var(--ink-900)',
+            background: '#fffdf6',
+            color: 'var(--ink-900)',
+            textDecoration: 'none',
+            fontFamily: 'var(--font-zen), sans-serif',
+          }}
+        >
+          <span aria-hidden="true" style={{ fontSize: '22px' }}>🗓️</span>
+          <span style={{ flex: 1 }}>
+            <span style={{ display: 'block', fontWeight: 900, fontSize: '15px' }}>スクール予定表</span>
+            <span style={{ display: 'block', fontSize: '12px', color: 'var(--ink-500)' }}>
+              授業日・お休みをクラスごとに確認できます
+            </span>
+          </span>
+          <span aria-hidden="true" style={{ fontWeight: 900 }}>→</span>
+        </Link>
 
         {/* フィルタータブ */}
         <div

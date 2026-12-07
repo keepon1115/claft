@@ -115,19 +115,21 @@ function deriveTimeRange(
 async function fetchCalendar(
   calendarId: string,
   apiKey: string,
-  source: 'keepon' | 'claft'
+  source: 'keepon' | 'claft',
+  range?: { timeMin: Date; timeMax: Date }
 ): Promise<CalendarEvent[]> {
-  const timeMin = new Date();
-  timeMin.setHours(0, 0, 0, 0);
+  const timeMin = range?.timeMin ?? new Date();
+  if (!range) timeMin.setHours(0, 0, 0, 0);
 
   const url = new URL(
     `https://www.googleapis.com/calendar/v3/calendars/${encodeURIComponent(calendarId)}/events`
   );
   url.searchParams.set('key', apiKey);
   url.searchParams.set('timeMin', timeMin.toISOString());
+  if (range) url.searchParams.set('timeMax', range.timeMax.toISOString());
   url.searchParams.set('singleEvents', 'true');
   url.searchParams.set('orderBy', 'startTime');
-  url.searchParams.set('maxResults', '50');
+  url.searchParams.set('maxResults', range ? '250' : '50');
 
   const res = await fetch(url.toString(), { next: { revalidate: 600 } });
   if (!res.ok) {
@@ -186,6 +188,32 @@ export async function getUpcomingEvents(): Promise<{
     return { events };
   } catch (e) {
     console.error('[googleCalendar] fetch error:', e);
+    return { events: [], error: '予定の取得に失敗しました' };
+  }
+}
+
+/**
+ * 期間を指定して、キープオン・CLAFT 両方のカレンダーの予定を取る（スクール予定表ページ用）。
+ * 過去の予定も含む。
+ */
+export async function getEventsBetween(
+  timeMin: Date,
+  timeMax: Date
+): Promise<{ events: CalendarEvent[]; error?: string }> {
+  const apiKey = process.env.GOOGLE_CALENDAR_API_KEY;
+  const keeponId = process.env.KEEPON_CALENDAR_ID;
+  const claftId = process.env.CLAFT_CALENDAR_ID;
+  if (!apiKey || !keeponId || !claftId) {
+    return { events: [], error: 'カレンダーの環境変数が設定されていません' };
+  }
+  try {
+    const [k, c] = await Promise.all([
+      fetchCalendar(keeponId, apiKey, 'keepon', { timeMin, timeMax }),
+      fetchCalendar(claftId, apiKey, 'claft', { timeMin, timeMax }),
+    ]);
+    return { events: [...k, ...c] };
+  } catch (e) {
+    console.error('[googleCalendar] range fetch error:', e);
     return { events: [], error: '予定の取得に失敗しました' };
   }
 }
