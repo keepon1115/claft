@@ -977,7 +977,7 @@ export const issues: Issue[] = [
             body: '朝から3つの枠で開催しました。ババ抜きやUNOをもとにしたゲームなので、ルールはみんなが知っているものばかり。幼稚園の年長さんから保護者の方まで、大人も子どもも混じって楽しみました。',
           },
           {
-            heading: 'ミッション〇〇｜小さなたんていが集合',
+            heading: 'ミッション〇〇｜チームで協力！工作・なぞ解き',
             videoTime: 61,
             image: {
               src: '/assets/images/journal/2026-12/festa-mission.jpg',
