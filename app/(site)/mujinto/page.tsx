@@ -11,7 +11,7 @@ import { defaultOpenGraph } from '@/lib/seo';
 const TITLE = '無人島サバイバル｜1日目・2日目の記録';
 const DESCRIPTION =
   'アーテック × キープオンの工作ワークショップ「無人島サバイバル」全5回。1日目・2日目に子どもたちがつくったものと、ふりかえりに書いた言葉をそのまま記録しています。小学3年生以上・参加費無料・単発参加OK。';
-const FORM_URL = 'https://forms.gle/bVBadEuGBwAebmCE6'; // 3日目の申込フォーム（1〜2日目は sXew1Xg2n4NANUgb9）
+const FORM_URL = 'https://forms.gle/y7rwdGprB1Gnvn479'; // 3日目の申込フォーム（2026/12/8 差し替え。旧: bVBadEuGBwAebmCE6／1〜2日目は sXew1Xg2n4NANUgb9）
 
 export const metadata: Metadata = {
   title: TITLE,

@@ -7,10 +7,24 @@ interface Props {
   feature: Feature;
   theme: SeasonTheme;
   accentOverrides?: Partial<Record<Feature['id'], string>>;
+  /** 号の配信動画URL。leadSections の videoTime と組み合わせて「動画のこの位置から見る」リンクを作る */
+  videoUrl?: string;
 }
 
-export default function FeatureSection({ feature, theme, accentOverrides }: Props) {
+/** YouTube の URL（youtu.be / watch?v=）から動画IDを取り出す */
+function youtubeId(url?: string): string | null {
+  if (!url) return null;
+  const m = url.match(/(?:youtu\.be\/|[?&]v=)([\w-]{11})/);
+  return m ? m[1] : null;
+}
+
+function formatTime(sec: number): string {
+  return `${Math.floor(sec / 60)}:${String(sec % 60).padStart(2, '0')}`;
+}
+
+export default function FeatureSection({ feature, theme, accentOverrides, videoUrl }: Props) {
   const accentColor = accentOverrides?.[feature.id] ?? featureColors[feature.id];
+  const videoId = youtubeId(videoUrl);
 
   return (
     <section
@@ -151,6 +165,34 @@ export default function FeatureSection({ feature, theme, accentOverrides }: Prop
               </div>
             )}
             <p style={{ margin: 0, fontSize: '15px', lineHeight: 1.8, color: 'var(--ink-700)' }}>{sec.body}</p>
+            {videoId && sec.videoTime !== undefined && (
+              <a
+                href={`https://www.youtube.com/watch?v=${videoId}&t=${sec.videoTime}s`}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`「${sec.heading}」の話を、配信動画の${formatTime(sec.videoTime)}から見る（YouTube）`}
+                className="focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4"
+                style={{
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: '6px',
+                  minHeight: '44px',
+                  marginTop: '6px',
+                  padding: '6px 14px',
+                  border: `1.5px solid ${accentColor}`,
+                  borderRadius: '50px',
+                  color: accentColor,
+                  background: `${accentColor}0d`,
+                  fontSize: '13px',
+                  fontWeight: 700,
+                  textDecoration: 'none',
+                }}
+              >
+                <span aria-hidden="true">▶</span>
+                この話を動画で見る
+                <span style={{ fontWeight: 400, opacity: 0.8 }}>{formatTime(sec.videoTime)}〜</span>
+              </a>
+            )}
             {sec.link && (
               <a
                 href={sec.link.href}

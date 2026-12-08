@@ -46,6 +46,8 @@ export interface Feature {
     body: string;
     image?: { src: string; alt: string; caption?: string };
     link?: { label: string; href: string; external: boolean };
+    /** 配信動画のこの話が始まる位置（秒）。あれば「▶ この話を動画で見る」ボタンを出す */
+    videoTime?: number;
   }[];
   noteImage?: { src: string; alt?: string; caption?: string };
   noteLink?: { label: string; href: string; external: boolean };
@@ -913,9 +915,9 @@ export const issues: Issue[] = [
           },
           {
             title: '12月のイベント予定',
-            date: '12月3日・12日・中旬・20日',
+            date: '12月3日・12日・中旬',
             audience: '気になる企画の詳細をご確認ください',
-            body: '12月3日（木）はYononaka。案内のテーマは「ニュージーランド」で、日本語と英語のグループをつなぐ試みも検討しています。12日（土）は無人島サバイバルDay3、中旬ごろにはタイ「虹の学校」とのオンライン交流会、20日（日）はアジアSTEAMキャンプのオンライン版を予定。オンライン版のキャンプは、まずアーテックに集まって参加する形を予定しています。画像には27日（日）の「餅つき＆外遊び」の案内も。各イベントの詳細は、今後のお知らせをご確認ください。',
+            body: '12月3日（木）はYononaka。案内のテーマは「ニュージーランド」で、日本語と英語のグループをつなぐ試みも検討しています。12日（土）は無人島サバイバルDay3、中旬ごろにはタイ「虹の学校」とのオンライン交流会、20日（日）はアジアSTEAMキャンプのオンライン版を予定していましたが、2027年1〜2月ごろに延期になりました（12月8日追記）。画像には27日（日）の「餅つき＆外遊び」の案内も。各イベントの詳細は、今後のお知らせをご確認ください。',
             image: { src: '/assets/images/journal/2026-11/info-december.jpg', alt: '12月のYononaka、無人島サバイバル、タイとの交流、STEAMキャンプ、餅つきと外遊びの予定' },
             link: { label: '次回のYononakaに申し込む', href: 'https://forms.gle/kaJK9zdZX2XW6nmx8', external: true },
           },
@@ -926,7 +928,7 @@ export const issues: Issue[] = [
             link: { label: '無人島サバイバルの詳細を見る', href: 'https://claft.keeponlearning.fun/mujinto', external: true },
           },
           {
-            body: '12月20日（日）のアジアSTEAMキャンプでは、英語を使う経験とともに、海外の文化や暮らしに触れる時間も楽しみにしています。',
+            body: 'アジアSTEAMキャンプ（オンライン版）は、12月20日（日）から2027年1〜2月ごろに延期になりました（12月8日追記）。英語を使う経験とともに、海外の文化や暮らしに触れる時間を楽しみにしています。詳しくは、あらためてご案内します。',
             link: { label: 'アジアSTEAMキャンプを見る', href: '/asia-steam-camp', external: false },
           },
         ],
@@ -954,9 +956,11 @@ export const issues: Issue[] = [
           alt: '秋のスクールフェスタ 11月29日（日）2026の案内イラスト',
           caption: '秋のスクールフェスタ 2026（11月29日）',
         },
+        leadLink: { label: 'スタッフの当日レポートを読む（note）', href: 'https://note.com/yononaka_career/n/n6214c10448a7', external: true },
         leadSections: [
           {
             heading: 'スーパーボールパーティー｜大盛り上がりの日本一周',
+            videoTime: 61,
             image: {
               src: '/assets/images/journal/2026-12/festa-superball.jpg',
               alt: 'スーパーボールパーティーの様子',
@@ -965,6 +969,7 @@ export const issues: Issue[] = [
           },
           {
             heading: 'グループ対抗ミニゲーム｜年長さんから保護者の方まで',
+            videoTime: 95,
             image: {
               src: '/assets/images/journal/2026-12/festa-minigame.jpg',
               alt: 'グループ対抗ミニゲームの様子',
@@ -973,6 +978,7 @@ export const issues: Issue[] = [
           },
           {
             heading: 'ミッション〇〇｜小さなたんていが集合',
+            videoTime: 61,
             image: {
               src: '/assets/images/journal/2026-12/festa-mission.jpg',
               alt: 'ミッション〇〇の様子',
@@ -981,6 +987,7 @@ export const issues: Issue[] = [
           },
           {
             heading: 'なんでも展示会｜画面で見ていた作品が、目の前に',
+            videoTime: 167,
             image: {
               src: '/assets/images/journal/2026-12/festa-tenji.jpg',
               alt: 'なんでも展示会の展示と、フリースペースの様子',
@@ -990,6 +997,7 @@ export const issues: Issue[] = [
           },
           {
             heading: '好きを語る力は、これからの力',
+            videoTime: 167,
             image: {
               src: '/assets/images/journal/2026-12/recap-tenji.jpg',
               alt: '「好きを語る力は、これからの力。」と書かれた、なんでも展示会のビジュアル',
@@ -1026,6 +1034,7 @@ export const issues: Issue[] = [
         leadSections: [
           {
             heading: '「すごいけど、無意味」って本当？',
+            videoTime: 508,
             image: {
               src: '/assets/images/journal/2026-12/news-motor.jpg',
               alt: 'モーターの技術が、手術・医療ロボット、半導体や超精密部品の製作ロボット、介護ロボットにつながることを示すスライド',
@@ -1034,10 +1043,12 @@ export const issues: Issue[] = [
           },
           {
             heading: '「能力」と「発揮する場所」を、分けて考えてみる',
+            videoTime: 704,
             body: 'キューブを解くのは、技術を発揮する場所のひとつ。根っこにあるのは、モーターを速く正確に動かす力です。それを手術の現場で使ったらどうなるだろう、と場所のほうを変えて考えてみる。これは、人も同じかもしれません。ロボットプログラミングで身についた力も、ロボットだけにつながるわけではありません。',
           },
           {
             heading: '1つを続けてもOK。変わってもOK',
+            videoTime: 870,
             image: {
               src: '/assets/images/journal/2026-12/yaritai-ok.jpg',
               alt: '「1つのことをやり続けてOK」「やりたいことが変わってもOK」「時間が少なくなってもOK」と書かれた配信スライド',
@@ -1046,6 +1057,7 @@ export const issues: Issue[] = [
           },
           {
             heading: 'やるべきことが増えても、ゼロにしない',
+            videoTime: 980,
             image: {
               src: '/assets/images/journal/2026-12/yaritai-zero.jpg',
               alt: '小学生からその先まで、やるべきことが増えてもやりたいことをゼロにしない、という道のりのイラスト',
@@ -1054,6 +1066,7 @@ export const issues: Issue[] = [
           },
           {
             heading: '“本当にやりたいこと”に出会える場所',
+            videoTime: 1035,
             image: {
               src: '/assets/images/journal/2026-12/yaritai-basho.jpg',
               alt: '灯りのともる教室の扉へ歩いていく子どものイラストと、「“本当にやりたいこと”に出会える場所」の文字',
@@ -1110,7 +1123,7 @@ export const issues: Issue[] = [
             title: '餅つき＆外遊び｜年末は、みんなでわいわい',
             date: '12月27日（日）10:30〜16:30',
             audience: 'スクール生・ご家族・お友達（先着50名）',
-            body: '今年初めての企画です。会場は、アクトランドYAO（大阪府八尾市恩智1089-1／恩智駅から徒歩約17分）。11時から餅つきや焼き芋などの温かい食べものを楽しみ、14時からは外遊び。準備も片付けもみんなで行います。途中で帰っても大丈夫です。集合は、現地（駐車場あり）・恩智駅10:10（徒歩で一緒に行きます）・志紀駅10:15（車で順次送迎します）から選べます。参加費は年齢別に500円・1,000円・1,500円（アクトランド入場料込み）。外遊びの内容はこれから決めます。モルック？ ボール遊び？ オリジナルの遊びを考えてくるのも歓迎です。何をして遊びたいですか？',
+            body: '今年初めての企画です。会場は、アクトランドYAO（大阪府八尾市恩智1089-1／恩智駅から徒歩約17分）。11時から餅つきや焼き芋などの温かい食べものを楽しみ、14時からは外遊び。準備も片付けもみんなで行います。途中で帰っても大丈夫です。集合は、現地（駐車場あり）・恩智駅10:10（徒歩で一緒に行きます）・志紀駅10:15（車で順次送迎します）から選べます。参加費（アクトランド入場料込み）は、3〜6歳500円・7〜15歳1,000円・16歳以上1,500円です。外遊びの内容はこれから決めます。モルック？ ボール遊び？ オリジナルの遊びを考えてくるのも歓迎です。何をして遊びたいですか？',
             image: { src: '/assets/images/journal/2026-12/info-mochi.jpg', alt: '12月27日（日）餅つき＆外遊びの案内。会場、当日の予定、参加費、集合場所' },
             link: { label: '餅つき＆外遊びに申し込む', href: 'https://forms.gle/v5c5x8jBQyBT4wQe7', external: true },
           },
@@ -1118,13 +1131,13 @@ export const issues: Issue[] = [
         subAnnouncements: [
           {
             body: '無人島サバイバルDay3は12月12日（土）。初めての方も、途中の回からの参加も歓迎です。',
-            link: { label: '無人島サバイバルDay3に申し込む', href: 'https://forms.gle/sXNPMeznJNxtR4EQA', external: true },
+            link: { label: '無人島サバイバルDay3に申し込む', href: 'https://forms.gle/y7rwdGprB1Gnvn479', external: true },
           },
           {
-            body: 'STEAM工作イベントを12月19日（土）に開催予定です。詳細は後日お知らせします。',
+            body: 'STEAM工作イベントを12月26日（土）13:30から開催予定です。詳細は後日お知らせします。',
           },
           {
-            body: '12月20日（日）に予定していたアジアSTEAMキャンプ（オンライン版）は、延期になりました。',
+            body: '12月20日（日）に予定していたアジアSTEAMキャンプ（オンライン版）は、2027年1〜2月ごろの開催に延期しました。詳しくは、あらためてご案内します。',
           },
         ],
       },

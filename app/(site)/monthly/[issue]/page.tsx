@@ -73,7 +73,7 @@ export default async function IssuePage(props: Props) {
       {/* ===== 各特集 ===== */}
       {issue.features.map((feature) => (
         <Section key={feature.id} style={{ paddingTop: '4px', paddingBottom: '4px' }}>
-          <FeatureSection feature={feature} theme={theme} accentOverrides={issue.featureColors} />
+          <FeatureSection feature={feature} theme={theme} accentOverrides={issue.featureColors} videoUrl={issue.videoUrl} />
         </Section>
       ))}
 
