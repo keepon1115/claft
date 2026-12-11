@@ -2,7 +2,7 @@
 
 ロボット：ブロック検査ロボット（Level 3 ①）
 テーマ：機械は「どこを見て、何で分けるか」を決めて、見分けている。
-スライド：`Lesson07_Sort.pptx`（全21枚。画像と動画の場所は点線の枠になっています）
+スライド：`Lesson07_Sort.pptx`（全23枚。画像と動画の場所は点線の枠になっています。スライド8・9のあとに、4コマ解説のスライドを1枚ずつ足したので、スライド番号は下の表のとおりです）
 
 ---
 
@@ -33,7 +33,9 @@
 | 6 | IMG-06 | How the robot sorts blocks / Lots of light comes back → White → Pass! / Little light comes back → Black → Flick! / Same sensor, new job! |
 | 7 | IMG-07（全面） | Sorting Machine Detective! / 見分けマシン探偵になろう！ / Your town is full of sorting machines. How do they tell things apart? |
 | 8 | IMG-08 | 事件ファイル① 自動販売機 / 10円？100円？ニセモノ？自販機はどうやって見分けてる？ / How does a vending machine know which coin you put in? / **Answer**：大きさ・厚さ・重さ・金属を調べている！ |
+| 8-2 | IMG-08a〜d | 自販機の中をのぞいてみよう！ / 1 Coin in!（コインが入ると、中の坂道を転がる）/ 2 Size & weight（大きさ・厚さ・重さをチェック）/ 3 What metal?（センサーで金属の種類を調べる）/ 4 Pass or return!（本物は中へ。ニセモノは返却口へ） |
 | 9 | IMG-09 | 事件ファイル② 回転寿司 / お店は、きみが何を食べたかどうやってわかる？ / How does the sushi shop know what you ate? / **Answer**：お皿の「色」で値段がわかる！ |
+| 9-2 | IMG-09a〜d | 回転寿司のお皿のひみつ / 1 Pick a plate!（お皿の色ごとに値段がちがう）/ 2 Stack them up（食べたお皿を重ねていく）/ 3 Count by color（色ごとに何枚あるか数える）/ 4 How much?（色×枚数で合計がわかる！） |
 | 10 | IMG-10 | 事件ファイル③ 空き缶リサイクル / スチール缶とアルミ缶、どうやって分ける？ / How can we sort steel cans and aluminum cans? / **Answer**：磁石！スチール缶だけくっつく |
 | 11 | 図形で作成済み | Game: White or Black? / 1枚ずつ見て「White!」か「Black!」か答えよう / グレー10段階のカード＋You・Teacherの記入欄 |
 | 12 | 図形で作成済み | どこから「黒」？ 人によってちがう！ / threshold（しきい値）の赤い点線 / If light > ____ → White, Else → Black / ロボットには、人が「線」を決めてあげる / We decide the line for the robot. |
@@ -114,6 +116,34 @@ Warm hand-drawn storybook illustration of a child putting a coin into an unbrand
 Warm hand-drawn storybook illustration of a conveyor-belt sushi counter with cute sushi on plates of different colors (coral, teal, amber and white) moving along the belt, and a happy child with a small stack of colorful empty plates beside them, ink outlines with soft watercolor wash, friendly rounded shapes, warm cream paper background (#FFF8F0), accents of coral (#F4845F), teal (#34C6BE) and amber (#F5B041), cheerful and familiar mood for elementary school kids, no text, no typos --ar 6:5
 ```
 意図：お皿の色をはっきり描き分けて、「色で見分けている」ことに自分で気づけるように。
+
+### IMG-08a〜d（スライド8-2・自販機の中をのぞく4コマ）
+
+4枚とも同じ自販機と同じ男の子で描いて、続きのマンガに見えるようにしています。英語の言い方（First / Next / Then / Finally）はノートに入れました。
+
+```
+08a  Coin in! — Warm hand-drawn storybook illustration, cutaway view of an unbranded vending machine showing a shiny coin dropping in from the slot and rolling down a little zigzag chute inside, a cheerful 10-year-old boy peeking in with wide curious eyes, ink outlines with soft watercolor wash, friendly rounded shapes, warm cream paper background (#FFF8F0), accents of coral (#F4845F), teal (#34C6BE) and amber (#F5B041), playful mood for elementary school kids, no text, no logos, no typos --ar 4:5
+
+08b  Size & weight — Warm hand-drawn storybook illustration, inside a vending machine the rolling coin passes through a coin-shaped gate that checks its size and thickness, and over a tiny balance scale that checks its weight, cute little gauges glowing, ink outlines with soft watercolor wash, friendly rounded shapes, warm cream paper background (#FFF8F0), accents of coral (#F4845F), teal (#34C6BE) and amber (#F5B041), playful mood for elementary school kids, no text, no numbers, no typos --ar 4:5
+
+08c  What metal? — Warm hand-drawn storybook illustration, inside a vending machine the coin rolls past a small round sensor coil that sends soft glowing waves through the coin to check what metal it is made of, with a little magnifying-glass sparkle, ink outlines with soft watercolor wash, friendly rounded shapes, warm cream paper background (#FFF8F0), accents of coral (#F4845F), teal (#34C6BE) and amber (#F5B041), playful mood for elementary school kids, no text, no typos --ar 4:5
+
+08d  Pass or return! — Warm hand-drawn storybook illustration, inside a vending machine the path splits in two: a real coin happily drops into the coin box with a teal glow, while a fake gray coin slides down to the coin return tray with a coral glow, the same boy outside the machine smiling, ink outlines with soft watercolor wash, friendly rounded shapes, warm cream paper background (#FFF8F0), accents of coral (#F4845F), teal (#34C6BE) and amber (#F5B041), playful mood for elementary school kids, no text, no logos, no typos --ar 4:5
+```
+意図：ふだん見えない機械の中を断面図で見せて、コインの「旅」としてワクワク追えるように。最後の分かれ道は、検査ロボットの「通す／はじく」とそっくりの構図にしています。
+
+### IMG-09a〜d（スライド9-2・回転寿司のお皿のひみつ4コマ）
+
+```
+09a  Pick a plate! — Warm hand-drawn storybook illustration of a cheerful 10-year-old boy at a conveyor-belt sushi counter reaching for a plate, cute sushi riding along on plates of four clearly different colors (coral, teal, amber and white), ink outlines with soft watercolor wash, friendly rounded shapes, warm cream paper background (#FFF8F0), accents of coral (#F4845F), teal (#34C6BE) and amber (#F5B041), cheerful mood for elementary school kids, no text, no prices, no typos --ar 4:5
+
+09b  Stack them up — Warm hand-drawn storybook illustration of the same boy happily patting his full tummy next to a tall stack of empty sushi plates in mixed colors (coral, teal, amber and white), ink outlines with soft watercolor wash, friendly rounded shapes, warm cream paper background (#FFF8F0), accents of coral (#F4845F), teal (#34C6BE) and amber (#F5B041), cheerful mood for elementary school kids, no text, no typos --ar 4:5
+
+09c  Count by color — Warm hand-drawn storybook illustration of a friendly restaurant staff member sorting the stack of empty plates into separate neat piles by color, coral pile, teal pile, amber pile and white pile, the boy watching with interest, ink outlines with soft watercolor wash, friendly rounded shapes, warm cream paper background (#FFF8F0), accents of coral (#F4845F), teal (#34C6BE) and amber (#F5B041), cheerful mood for elementary school kids, no text, no typos --ar 4:5
+
+09d  How much? — Warm hand-drawn storybook illustration of the boy thinking hard with a finger on his chin, above his head floating cute bubbles showing small piles of colored plates joined by simple plus signs, with coins and a little receipt-shaped card without writing, ink outlines with soft watercolor wash, friendly rounded shapes, warm cream paper background (#FFF8F0), accents of coral (#F4845F), teal (#34C6BE) and amber (#F5B041), cheerful and curious mood for elementary school kids, no text, no numbers, no typos --ar 4:5
+```
+意図：お皿の4色をどのコマでも同じ色にして、「色＝値段」のルールが絵だけで伝わるように。4コマ目は数字を入れず、スライド側で計算クイズにできる余白を残しています。
 
 ### IMG-10（スライド10・空き缶）
 
