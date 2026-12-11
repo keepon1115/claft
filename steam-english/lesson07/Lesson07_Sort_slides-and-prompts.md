@@ -187,3 +187,23 @@ Warm hand-drawn storybook illustration of a friendly round desk robot with big c
 Warm hand-drawn storybook illustration of a hopeful future Japanese town seen in four small cozy scenes: a friendly robot noticing a sad child at school, a robot helper smiling with an elderly person at home, a robot nurse comforting a patient in a hospital, and a robot in a car noticing a sleepy driver, ink outlines with soft watercolor wash, friendly rounded shapes, warm cream paper background (#FFF8F0), accents of coral (#F4845F), teal (#34C6BE) and amber (#F5B041), warm and thought-provoking mood for elementary school kids, no text, no typos --ar 5:4
 ```
 意図：答えを決めつけず、「学校・家・病院・車」と場面の例を出して、話し合いのきっかけにする。
+
+---
+
+## 追加：空き缶のパートの組み直し（スライド10のあと）
+
+流れ：10 問い（スチール缶とアルミ缶、どうやって分ける？）→ 10-2 動画（How recycling is sorted (a magnet throws the cans) / Daily Diorama）→ **10-3 新規「Two magnets, two jobs!」** → **10-4 改善「Why do aluminum cans jump?」**
+スライドは `Lesson07_cans_slides.pptx`（10-3と10-4の2枚）。
+
+### IMG-10a〜c（スライド10-3・3コマ）
+
+```
+10a  Steel cans stick. — Warm hand-drawn storybook illustration of a recycling conveyor belt carrying mixed cans and plastic bottles, a big red magnet hanging above the belt pulling gray steel cans up so they stick to it with little zigzag sparks, ink outlines with soft watercolor wash, friendly rounded shapes, warm cream paper background (#FFF8F0), accents of coral (#F4845F), teal (#34C6BE) and amber (#F5B041), playful mood for elementary school kids, no text, no logos, no typos --ar 4:3
+
+10b  Aluminum cans jump. — Warm hand-drawn storybook illustration of the end of the same recycling conveyor belt with a spinning magnetic drum drawn with swirling motion lines, shiny colorful aluminum cans leaping off in a high playful arc, ink outlines with soft watercolor wash, friendly rounded shapes, warm cream paper background (#FFF8F0), accents of coral (#F4845F), teal (#34C6BE) and amber (#F5B041), exciting mood for elementary school kids, no text, no logos, no typos --ar 4:3
+
+10c  Plastic bottles fall. — Warm hand-drawn storybook illustration of clear plastic bottles simply dropping straight down off the end of the same conveyor belt into a teal bin below, while cans fly away in the background, ink outlines with soft watercolor wash, friendly rounded shapes, warm cream paper background (#FFF8F0), accents of coral (#F4845F), teal (#34C6BE) and amber (#F5B041), calm and funny mood for elementary school kids, no text, no logos, no typos --ar 4:3
+```
+意図：「くっつく／飛ぶ／落ちる」の3つの動きを、同じベルトコンベアの上で描き分けて、動画の中身を順番に言い直せるように。
+
+スライド10-4は、いまのIMG-15（回る磁石とアルミ缶の画像）をそのまま使います。
