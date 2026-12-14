@@ -9,7 +9,8 @@ import { LineIcon } from './craft/LineIcon';
 const HIDE_ON = ['/contact', '/admin', '/author', '/sogo-senbatsu', '/mujinto'];
 
 export function ReserveCTA() {
-  const pathname = usePathname() || '';
+  const pathname = (usePathname() || '').replace(/\/$/, '');
+  if (pathname === '/news' || pathname === '/news/schedule') return null;
   if (HIDE_ON.some((p) => pathname.startsWith(p))) return null;
 
   return (

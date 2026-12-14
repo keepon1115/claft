@@ -77,8 +77,8 @@
 .d.holiday { color: #c52332; }
 .d.holiday.cls > span:first-child { background: white; border-radius: 50%; line-height: 1.55; width: 1.6em; }
 .notice { background: #fff0f5; border: 1px solid #ed7da6; border-radius: 14px; padding: 16px; margin-top: 18px; font-size: 14px; line-height: 1.75; }
-.notice h2, .notice dt { font-weight: 800; color: #91234e; }
-.notice dt, .notice p { margin-top: 8px; }
+.notice dt { font-weight: 800; color: #91234e; }
+.notice dt, .notice dl + p { margin-top: 8px; }
 .check { display: flex; align-items: center; justify-content: center; gap: 12px; margin-top: 14px; min-height: 44px; padding: 8px; border-radius: 12px; border: 2px solid var(--ink); box-shadow: 0 3px var(--ink); background: #ffdc80; color: var(--ink); font: 700 15px var(--zen); }
 .check:hover { background: #ffe7a6; }
 .tabs button.on { color: var(--ink); }

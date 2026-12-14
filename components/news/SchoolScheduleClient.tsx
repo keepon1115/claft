@@ -127,7 +127,6 @@ export default function SchoolScheduleClient({ months, courseDates, closed, even
 
         {clsId === 'jikoryoku' && (
           <aside className={s.notice}>
-            <h2>自考力・FirstSTEAMを受講されている方へ</h2>
             <p>自考力キッズとFirstSTEAMは、授業日程が共通です。受講されているクラスによって授業内容が異なります。</p>
             <dl>
               <dt>自考力キッズ</dt>
