@@ -72,7 +72,10 @@
 .d.dim::after { content: ''; position: absolute; inset: 18%; border-radius: 50%; border: 2px dotted #ddd3bc; }
 .d.off { color: #b9b09c; }
 .d.off::before { content: '休'; position: absolute; bottom: -2px; right: 0; font-size: 9px; background: #8d8576; color: #fff; border-radius: 4px; padding: 0 3px; line-height: 14px; }
-.star { position: absolute; right: -3px; bottom: -3px; font-size: 16px; line-height: 1; color: #ad6800; -webkit-text-stroke: 2.5px white; paint-order: stroke fill; z-index: 1; }
+.eventDay { text-decoration: none; }
+.eventDay > span { position: relative; }
+.eventDay > span::after { content: ''; position: absolute; left: 50%; transform: translateX(-50%); bottom: -2px; width: 1.35em; height: 3px; border-radius: 3px; background: #009fe3; box-shadow: 0 0 0 1px white; }
+.eventDay:focus-visible { outline: 3px solid #00689c; outline-offset: 1px; }
 .d.off::before { right: auto; left: -2px; }
 .d.holiday { color: #c52332; }
 .d.holiday.cls > span:first-child { background: white; border-radius: 50%; line-height: 1.55; width: 1.6em; }
@@ -84,7 +87,6 @@
 .tabs button.on { color: var(--ink); }
 @media (max-width: 380px) {
   .grid { row-gap: 9px; }
-  .star { bottom: -7px; }
   .d.off::before { bottom: -6px; }
 }
 .d.today { outline: 2.5px solid var(--ink); outline-offset: 1px; }
@@ -92,7 +94,7 @@
 .notes { margin: 10px 4px 0; padding: 8px 0 0; border-top: 1.5px dashed var(--line); font-size: 12.5px; line-height: 1.7; }
 .notes > div { display: flex; gap: 8px; }
 .k { font-family: var(--zen); font-weight: 700; flex: none; width: 3.4em; }
-.nEv { color: #b36b00; }
+.nEv { color: #00689c; }
 .nOff { color: #6b6458; }
 .nNote { margin: 6px 0 0; padding: 6px 10px; background: #fff3c4; border-radius: 8px; color: #6b5200; font-size: 12.5px; }
 

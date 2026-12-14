@@ -12,13 +12,12 @@ type SourceFilter = 'keepon' | 'claft';
 type ViewMode = 'list' | 'calendar';
 
 interface Props {
-  target?: string;
   events: CalendarEvent[];
   fetchError?: string;
 }
 
-export default function NewsClient({ target, events, fetchError }: Props) {
-  const [filter, setFilter] = useState<SourceFilter>(target ? 'claft' : 'keepon');
+export default function NewsClient({ events, fetchError }: Props) {
+  const [filter, setFilter] = useState<SourceFilter>('keepon');
   const [view, setView] = useState<ViewMode>('list');
 
   const filtered =

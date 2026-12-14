@@ -140,6 +140,7 @@ export default function SchoolScheduleClient({ months, courseDates, closed, even
         <div className={s.months}>
           {shown.map((ym, idx) => {
             const [y, m] = ym.split('-').map(Number);
+            const eventHref = `/news?month=${ym}#events-${ym}`;
             const first = new Date(Date.UTC(y, m - 1, 1)).getUTCDay();
             const days = new Date(Date.UTC(y, m, 0)).getUTCDate();
             const isNow = !!today && today.y === y && today.m === m;
@@ -172,12 +173,16 @@ export default function SchoolScheduleClient({ months, courseDates, closed, even
               }
               if (HOLIDAYS.has(key)) cn.push(s.holiday);
               if (isNow && today!.d === d) cn.push(s.today);
-              cells.push(
+              cells.push(ev ? (
+                <Link key={d} className={`${cn.join(' ')} ${s.eventDay}`} style={style}
+                  href={eventHref} prefetch={false} aria-label={`${m}月${d}日、${ev.join('、')}。${m}月のイベントをチェック`}>
+                  <span>{d}</span>
+                </Link>
+              ) : (
                 <div key={d} className={cn.join(' ')} style={style}>
                   <span>{d}</span>
-                  {ev && <span className={s.star} aria-label="イベント">★</span>}
                 </div>
-              );
+              ));
             }
             const monthNotes = notes[ym] ?? [];
             return (
@@ -199,7 +204,7 @@ export default function SchoolScheduleClient({ months, courseDates, closed, even
                     {list.map((n, i) => (
                       <div key={i} className={n.kind === 'ev' ? s.nEv : s.nOff}>
                         <span className={s.k}>{n.d}日</span>
-                        <span>{n.kind === 'ev' ? `★ ${n.text}` : n.text}</span>
+                        <span>{n.text}</span>
                       </div>
                     ))}
                     {monthNotes.map((t, i) => (
@@ -208,7 +213,7 @@ export default function SchoolScheduleClient({ months, courseDates, closed, even
                   </div>
                 )}
                 {list.some(n => n.kind === 'ev') && (
-                  <Link className={s.check} prefetch={false} href={`/news?month=${ym}#events-${ym}`}>
+                  <Link className={s.check} prefetch={false} href={eventHref}>
                     {m}月のイベントをチェック <span aria-hidden="true">→</span>
                   </Link>
                 )}
@@ -223,7 +228,7 @@ export default function SchoolScheduleClient({ months, courseDates, closed, even
           <ul>
             <li>お休みのときは、振替受講ができます（事前にLINEでご連絡ください）。</li>
             <li>色のついた日が授業日です。コースを押すと、そのコースの日だけが光ります。</li>
-            <li>「休」の日はお休みです。★はイベントの日です。</li>
+            <li>「休」の日はお休みです。青い下線のある日はイベントがあります。日付をタップすると、その月のイベント情報を確認できます。</li>
           </ul>
         </div>
       </div>

@@ -32,7 +32,8 @@ export default async function SchoolSchedulePage() {
   const [ly, lm] = last.split('-').map(Number);
   const { events } = await getEventsBetween(
     new Date(`${first}-01T00:00:00+09:00`),
-    new Date(Date.UTC(ly, lm, 1) - 9 * 3600 * 1000)
+    new Date(Date.UTC(ly, lm, 1) - 9 * 3600 * 1000),
+    'keepon'
   );
 
   const closed: Record<string, string> = { ...SCHEDULE.closed };

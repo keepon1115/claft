@@ -198,18 +198,19 @@ export async function getUpcomingEvents(): Promise<{
  */
 export async function getEventsBetween(
   timeMin: Date,
-  timeMax: Date
+  timeMax: Date,
+  scope: 'both' | 'keepon' = 'both'
 ): Promise<{ events: CalendarEvent[]; error?: string }> {
   const apiKey = process.env.GOOGLE_CALENDAR_API_KEY;
   const keeponId = process.env.KEEPON_CALENDAR_ID;
   const claftId = process.env.CLAFT_CALENDAR_ID;
-  if (!apiKey || !keeponId || !claftId) {
+  if (!apiKey || !keeponId || (scope === 'both' && !claftId)) {
     return { events: [], error: 'カレンダーの環境変数が設定されていません' };
   }
   try {
     const [k, c] = await Promise.all([
       fetchCalendar(keeponId, apiKey, 'keepon', { timeMin, timeMax }),
-      fetchCalendar(claftId, apiKey, 'claft', { timeMin, timeMax }),
+      scope === 'both' && claftId ? fetchCalendar(claftId, apiKey, 'claft', { timeMin, timeMax }) : [],
     ]);
     return { events: [...k, ...c] };
   } catch (e) {

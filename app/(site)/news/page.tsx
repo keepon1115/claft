@@ -32,7 +32,7 @@ export default async function NewsPage({ searchParams }: {
 
   return (
     <MobileContainer>
-      <NewsClient events={events} key={target} target={target} fetchError={selected ? selected.error : error} />
+      <NewsClient events={events} key={target} fetchError={selected ? selected.error : error} />
     </MobileContainer>
   );
 }
