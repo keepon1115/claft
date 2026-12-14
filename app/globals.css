@@ -6710,6 +6710,14 @@ html {
   color: var(--ink-800);
 }
 
+/* D3 縦長写真を2枚並べる */
+.mj-photo-duo {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin: 12px 0;
+}
+
 .mj-material-chips {
   display: flex;
   flex-wrap: wrap;

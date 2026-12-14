@@ -120,21 +120,44 @@ export const NOTES_DAY2: { color: NoteColor; text: string }[] = [
   { color: 'orange', text: 'つくえを引くときくふうしました' },
 ];
 
+/** 3日目（12/12）の付箋。原文ママ。紙の色と内容が一致しなかったため、内容で3分類している。
+ *  付箋の頭に書かれた「ぎもんに思ったこ」「気づいた事」の見出しは分類ラベルと重なるので本文から外した。 */
+export const NOTES_DAY3: { color: NoteColor; text: string }[] = [
+  // 黄：きづいたこと（5件）
+  { color: 'yellow', text: '他のはんの人の"トゲのついたもの"かすごいと思った' },
+  { color: 'yellow', text: 'カウボーイってすごいんだなあ…と思った。' },
+  { color: 'yellow', text: 'わごむてっぽうは威力がなかったけど、ロープ（カウボーイ）がちょう楽しかった' },
+  { color: 'yellow', text: 'はしごとかを作ると思ったけど、ほとんぜんぶぼうだった。' },
+  {
+    color: 'yellow',
+    text: 'カウボーイのやり方で、2ｍはなれた所でもとれることがわかりました。ほういじしんの作りかたで、キャップとか水でもつくれるとわかりました。',
+  },
+  // 緑：ぎもんにおもったこと（4件）
+  { color: 'green', text: 'なぜほういじしんはくぎ、キャップ、水をいれるもの、で作れるのか、ふしぎに思いました。' },
+  { color: 'green', text: '実をわらないようにするためのあみをつくるにはどうすればいいのかなあ？' },
+  { color: 'green', text: 'どうしてそういう考えにいたったのか、ぎもんに思った。すごいという意味で。' },
+  { color: 'green', text: '方位じしんが、なんでじしゃくで方向を変えれるか知りたい' },
+  // オレンジ：くふうしたこと（3件）
+  { color: 'orange', text: '2メートル離れたところのものを取る道具を工夫してつくりました。' },
+  { color: 'orange', text: 'ロープをカウボーイみたいにするのを工夫した。' },
+  { color: 'orange', text: 'カウボーイみたいにした' },
+];
+
 export const ISLAND_RULES = [
   'この島に正解はありません',
   '見本はあるが手本ではありません',
   'わからんかったらカンニングOK',
 ] as const;
 
-/** 未開催日（3〜5日目）は makes / question を型に載せない＝誤表示を構造で防ぐ */
+/** 未開催日（4〜5日目）は makes / question を型に載せない＝誤表示を構造で防ぐ */
 export type Day =
-  | { day: 1 | 2; title: string; done: true; makes: string; question: string }
-  | { day: 3 | 4 | 5; title: string; done: false };
+  | { day: 1 | 2 | 3; title: string; done: true; makes: string; question: string }
+  | { day: 4 | 5; title: string; done: false };
 
 export const DAYS: Day[] = [
   { day: 1, title: 'いきのびる', done: true, makes: '寝床／火／飲み水', question: '何があれば、この島で生きていける？' },
   { day: 2, title: 'ひらく', done: true, makes: 'あかり／道', question: '力ではなく、頭で道をひらける？' },
-  { day: 3, title: '？？', done: false },
+  { day: 3, title: 'すすむ', done: true, makes: '方位磁針／とる道具', question: '道具があれば、もっと先へ進める？' },
   { day: 4, title: '？？', done: false },
   { day: 5, title: 'かえる', done: false },
 ];
@@ -162,3 +185,4 @@ function interleaveByColor(notes: Note[]) {
 
 export const NOTES_ORDERED = interleaveByColor(NOTES);
 export const NOTES_DAY2_ORDERED = interleaveByColor(NOTES_DAY2);
+export const NOTES_DAY3_ORDERED = interleaveByColor(NOTES_DAY3);
