@@ -13,14 +13,14 @@ import SheetSection from "./SheetSection";
            → パネル展示（PanelSection） → PR動画と展示シート（SheetSection） → 締め（あなたの「やりたいこと」は？）
    - 前半（概要〜展示会）はフェスタの秋カラー（.nd-page--autumn）、
      後半（パネル・PR動画・締め）は会場の印刷物と同じ CLAFT の色。--brand は上書きせずそのまま使う
-   - ★フェスタ後（12月上旬）の更新でやること：
-       1) 「当日のようす」を写真とレポートに差し替える（エンディングムービーは曲の都合でネットに載せない）
-       2) ヒーローの申し込みリンクを消す
+   - 2026/12/8 フェスタ後の更新済み：「当日のようす」を note の当日レポートの要約に差し替え、
+     ヒーローの申し込みリンクを消した（エンディングムービーは曲の都合でネットに載せない）
    - 文言の元：参加申込フォームと「企画のくわしい内容」PDF（2026/11/16時点）、パネル12枚、展示シート
    - PC の中央480pxカラムでもスマホと同じ見た目になるよう、ビューポート分岐（sm:/lg:）は使わない
 ============================================================ */
 
-const APPLY_URL = "https://forms.gle/6oY7gJT1XhenFQEz7";
+// 当日レポート（note・CLAFTスタッフのサトルさん）
+const NOTE_REPORT_URL = "https://note.com/yononaka_career/n/n6214c10448a7";
 const EXHIBITION_2611_HREF = "/futurecraft/Exhibition2611";
 // 締めの「ひとこと」フォーム（回答の一部を12月上旬のレポートで紹介する）
 const WANT_FORM_URL = "https://forms.gle/JFTRjxSceBZGFfsx9";
@@ -44,6 +44,8 @@ type EventInfo = {
   steps: { title: string; desc: string }[];
   point: string;
   facts: { label: string; value: string[] }[];
+  /** 当日のようす（note の当日レポートより） */
+  report: string;
   accentRgb: string;
   rot: string;
 };
@@ -66,6 +68,7 @@ const events: EventInfo[] = [
       { label: "対象", value: ["全年齢（小さな子から大人まで）"] },
       { label: "定員", value: ["1回 4チームまで（1チーム6人まで）"] },
     ],
+    report: "企画したスクール生が、Scratchで日本地図のマップや車の動き、マスごとの効果、BGMまで完全オリジナルで制作。テストや部活で忙しい中でもこだわり抜き、当日は司会進行もほぼひとりで。「楽しかった！もう一回やりたい！」「ボクも作ってみたい」と大好評でした。",
     accentRgb: "var(--pink-rgb)",
     rot: "-0.5deg",
   },
@@ -86,6 +89,7 @@ const events: EventInfo[] = [
       { label: "対象", value: ["どなたでも（目安：小学1年生から）"] },
       { label: "定員", value: ["5チーム（1チーム5人まで）"] },
     ],
+    report: "テーマは日本の「鉄道」「大学」「アニメ」「ペットボトル」「遊具」。5チームがおりがみやねんど、スクイーズづくりとクイズ（「改札」のジェスチャーも！）に挑み、ヒントを持ちよって見事に犯人を見つけました。ストーリーから謎ときまでを考えたのは、スクール生の女の子です。",
     accentRgb: "var(--brand-rgb)",
     rot: "0.5deg",
   },
@@ -105,11 +109,32 @@ const events: EventInfo[] = [
       { label: "時間", value: ["10:15〜14:20", "（12:15〜13:30はランチタイム）"] },
       { label: "対象", value: ["全年齢（小さな子から大人まで）"] },
     ],
+    report: "ババが5枚入った「大量ババ抜き」と、紐つきのオリジナル効果カードで一発逆転をねらう「紐引きUNO」で大盛り上がり。年長さんから保護者の方まで世代をこえて楽しみ、最後はまさかの親子対決に。企画は小学3年生と5年生で、トランプとUNOのデザインも自分たちでつくりました。",
     accentRgb: "var(--green-rgb)",
     rot: "-0.4deg",
   },
 ];
 
+
+// 当日のハイライト（イベント以外。イベントごとのようすは events[].report）
+const reportHighlights: { title: string; desc: string }[] = [
+  {
+    title: "スクール生の3つの企画が、大盛況",
+    desc: "スーパーボールパーティー、グループ対抗ミニゲーム、ミッション〇〇。どれもスクール生のアイデアが、スクール生の手でカタチになりました。",
+  },
+  {
+    title: "好きだから、「一番くじ」をつくっちゃいました",
+    desc: "一番くじが好きなCLAFT生が、景品や金額設定まで考えたオリジナルくじを出店。ペリペリはがす気持ちよさにもこだわり、看板の「ちいかわ」人気投票も手描き。用意した約50枚は見事に完売！",
+  },
+  {
+    title: "好きを持ちよる「なんでも展示会」",
+    desc: "オンラインで展示していた作品を、会場でもリアル展示。スクール生の数だけ「好き」があって、それをみんなで面白がれる空間になりました。",
+  },
+  {
+    title: "さいごは、堂々たる発表",
+    desc: "スタッフやCLAFT生による、フルートの生演奏や自作スライドのプレゼン。さいごまで、みんなの「好きなこと」があふれる一日でした。",
+  },
+];
 
 export default function Festa2611Content() {
   return (
@@ -136,9 +161,11 @@ export default function Festa2611Content() {
             <p className="nd-hero-copy reveal">
               スクール生が企画した<strong>3つのイベント</strong>で、
               <br />
-              1日わいわい遊ぼう。
+              1日わいわい遊びました。
               <br />
-              作品やパネルの展示も、このページで見られます。
+              当日のようすと、作品やパネルの展示を
+              <br />
+              このページで見られます。
             </p>
 
             <div
@@ -171,13 +198,8 @@ export default function Festa2611Content() {
               </div>
             </div>
 
-            {/* ★フェスタ後の更新で消す */}
             <p className="nd-note reveal">
-              イベントは事前申込・先着順です。
-              <br />
-              <a href={APPLY_URL} target="_blank" rel="noopener noreferrer" className="fs-textlink">
-                参加の申し込みはこちら
-              </a>
+              たくさんのご参加、ありがとうございました！
             </p>
 
             <nav className="fs-toc reveal" aria-label="このページの目次">
@@ -190,20 +212,53 @@ export default function Festa2611Content() {
           </div>
         </section>
 
-        {/* ========== 当日のようす（Coming Soon） ========== */}
-        {/* ★12月上旬に、当日の写真とレポートに差し替える */}
+        {/* ========== 当日のようす（note の当日レポートの要約） ========== */}
         <section className="nd-section nd-course-anchor" id="report">
           <div className="container">
+            <div className="nd-section-head">
+              <SectionTitle eyebrow="REPORT ・ 当日のようす" variant={1} lineColor="var(--brand)">
+                遊びを「楽しむ側」から、
+                <br />
+                「創って届ける側」へ。
+              </SectionTitle>
+            </div>
+
             <div
-              className="nd-what fs-soon craft-paper craft-tilt reveal"
+              className="nd-what craft-paper craft-tilt reveal"
               style={{ "--rot": "-0.5deg" } as CSSProperties}
             >
               <span className="craft-tape craft-tape--cream" aria-hidden="true" />
-              <p className="nd-what-tag">COMING SOON</p>
-              <h2 className="nd-what-title">当日のようすは、あとで。</h2>
+              <p className="nd-what-tag">THEME</p>
+              <h2 className="nd-what-title">好きなことを探究する、その先に…</h2>
               <p className="nd-what-body">
-                当日の写真とレポートを、12月上旬にこのページに載せます。少し時間をおいて、また見に来てください。
+                企画や準備から、当日の司会進行・ルール説明・ブースの運営まで、スクール生が中心になって挑戦した一日。スクール生、お友達、保護者の方、スタッフをあわせて総勢80名で、わいわいにぎやかに過ごしました。
               </p>
+            </div>
+
+            <div
+              className="fs-event craft-paper craft-tilt reveal"
+              style={{ "--rot": "0.4deg", "--accent-rgb": "var(--brand-rgb)", marginTop: 22 } as CSSProperties}
+            >
+              <span className="craft-tape craft-tape--cream" aria-hidden="true" />
+              <p className="fs-event-sub" style={{ marginTop: 0 }}>当日のハイライト</p>
+              <ol className="fs-steps">
+                {reportHighlights.map((h, i) => (
+                  <li key={h.title} className="fs-step">
+                    <span className="fs-step-no" aria-hidden="true">{i + 1}</span>
+                    <div>
+                      <p className="fs-step-title">{h.title}</p>
+                      <p className="fs-step-desc">{h.desc}</p>
+                    </div>
+                  </li>
+                ))}
+              </ol>
+            </div>
+
+            <div className="nd-cta reveal" style={{ marginTop: 22 }}>
+              <a href={NOTE_REPORT_URL} target="_blank" rel="noopener noreferrer" className="craft-sticker">
+                写真つきのレポートを読む（note）
+                <ArrowRightDoodle width={24} />
+              </a>
             </div>
           </div>
         </section>
@@ -217,7 +272,7 @@ export default function Festa2611Content() {
                 <br />
                 3つのイベント。
               </SectionTitle>
-              <p className="nd-section-lead reveal">ぜんぶ参加することもできます。</p>
+              <p className="nd-section-lead reveal">企画から当日の司会進行まで、スクール生が担当しました。</p>
             </div>
 
             <div className="fs-events">
@@ -249,6 +304,9 @@ export default function Festa2611Content() {
                   <p className="fs-event-sub">ここがおもしろい！</p>
                   <p className="fs-event-point">{ev.point}</p>
 
+                  <p className="fs-event-sub">当日は…</p>
+                  <p className="fs-event-point">{ev.report}</p>
+
                   <dl className="fs-facts">
                     {ev.facts.map((f) => (
                       <div key={f.label} className="fs-fact">
@@ -266,7 +324,7 @@ export default function Festa2611Content() {
             </div>
 
             <p className="nd-note reveal" style={{ marginTop: 26 }}>
-              どのイベントも、参加無料・もちものなしです。
+              どのイベントも、参加無料で開催しました。
             </p>
           </div>
         </section>
@@ -288,7 +346,7 @@ export default function Festa2611Content() {
             >
               <span className="craft-tape craft-tape--cream" aria-hidden="true" />
               <p className="nd-what-body">
-                会場には、スクール生がいま、それぞれに取り組んでいる作品の展示コーナーがあります。イベントの合間に、ぜひのぞいてみてください。
+                11月の1か月間オンラインで展示した作品を、当日は会場でもリアル展示。イラスト、マイクラの建築、ピアノの演奏動画、そしてサバゲー好きのCLAFT生が持ってきた愛用のエアガンまで。自分の知らない「好き」の世界に、みんなで大興奮でした。
               </p>
             </div>
 

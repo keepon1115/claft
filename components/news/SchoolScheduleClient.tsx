@@ -1,0 +1,214 @@
+'use client';
+
+import { useEffect, useMemo, useState } from 'react';
+import Link from 'next/link';
+import { SCHOOL_CLASSES, EVENT_IMAGE_DRIVE_ID } from '@/lib/schoolSchedule';
+import s from './SchoolSchedule.module.css';
+
+type Props = {
+  months: string[]; // 'YYYY-MM'
+  courseDates: Record<string, string[]>;
+  closed: Record<string, string>;
+  events: Record<string, string[]>;
+  notes: Record<string, string[]>;
+};
+
+const EN = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+const DOW = ['日', '月', '火', '水', '木', '金', '土'];
+const TAPES = [s.tapeYellow, s.tapeTeal, s.tapePink];
+const pad = (n: number) => String(n).padStart(2, '0');
+
+function todayJST() {
+  const d = new Date(Date.now() + 9 * 3600 * 1000);
+  return { y: d.getUTCFullYear(), m: d.getUTCMonth() + 1, d: d.getUTCDate() };
+}
+
+export default function SchoolScheduleClient({ months, courseDates, closed, events, notes }: Props) {
+  const years = useMemo(() => Array.from(new Set(months.map((m) => Number(m.slice(0, 4))))), [months]);
+  const [today, setToday] = useState<{ y: number; m: number; d: number } | null>(null);
+  const [year, setYear] = useState(years[0]);
+  const [clsId, setClsId] = useState(SCHOOL_CLASSES[0].id);
+  const [pick, setPick] = useState<string | null>(null);
+
+  // 今日は端末側で決める（ISRのHTMLに古い「今日」を焼き込まないため）
+  useEffect(() => {
+    const t = todayJST();
+    setToday(t);
+    if (years.includes(t.y)) setYear(t.y);
+  }, [years]);
+
+  useEffect(() => {
+    if (!today) return;
+    const el = document.getElementById('schedule-now');
+    if (el) setTimeout(() => el.scrollIntoView({ behavior: 'smooth', block: 'center' }), 300);
+  }, [today]);
+
+  const cls = SCHOOL_CLASSES.find((c) => c.id === clsId)!;
+
+  // 日付 → その日にあるコース
+  const byDate = useMemo(() => {
+    const map: Record<string, typeof cls.courses> = {};
+    for (const c of cls.courses) for (const d of courseDates[c.id] ?? []) (map[d] ??= []).push(c);
+    return map;
+  }, [cls, courseDates]);
+
+  const shown = months.filter((m) => Number(m.slice(0, 4)) === year);
+
+  return (
+    <div className={s.page} style={{ ['--tc' as string]: cls.color }}>
+      <div className={s.wrap}>
+        <nav className={s.back}>
+          <Link href="/news">← お知らせ・活動報告</Link>
+        </nav>
+
+        <header className={s.header}>
+          <div className={s.school}>エジソンアカデミー本校 ／ CLAFT</div>
+          <h1 className={s.h1}>
+            <span className={s.mk}>スクール予定表</span>
+          </h1>
+          {years.length > 1 && (
+            <div className={s.years}>
+              {years.map((y) => (
+                <button key={y} className={y === year ? s.on : ''} onClick={() => { setYear(y); setPick(null); }}>
+                  {y}年
+                </button>
+              ))}
+            </div>
+          )}
+        </header>
+
+        {EVENT_IMAGE_DRIVE_ID && (
+          <figure className={s.event}>
+            <span className={`${s.tape} ${s.tapeYellow}`} />
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={`https://lh3.googleusercontent.com/d/${EVENT_IMAGE_DRIVE_ID}=w1600`} alt="イベントカレンダー" />
+          </figure>
+        )}
+
+        <div className={s.tabs} role="tablist" aria-label="クラス">
+          {SCHOOL_CLASSES.map((c) => (
+            <button
+              key={c.id}
+              role="tab"
+              aria-selected={c.id === clsId}
+              className={c.id === clsId ? s.on : ''}
+              style={{ ['--tc' as string]: c.color }}
+              onClick={() => { setClsId(c.id); setPick(null); }}
+            >
+              {c.name}
+            </button>
+          ))}
+        </div>
+
+        {cls.info && <div className={s.info}>{cls.info}</div>}
+        <p className={s.hint}>▼ お子さまのコースを押すと、その日だけが光ります</p>
+        <div className={`${s.chips} ${pick ? s.picking : ''}`}>
+          {cls.courses.map((k) => (
+            <button
+              key={k.id}
+              className={`${s.chip} ${pick === k.id ? s.on : ''}`}
+              style={{ ['--c' as string]: k.color }}
+              aria-pressed={pick === k.id}
+              onClick={() => setPick(pick === k.id ? null : k.id)}
+            >
+              <span className={s.dot}>{k.label}</span>
+              <span>
+                <span className={s.nm}>{k.name}</span>
+                <span className={s.tm}>{k.time}</span>
+              </span>
+            </button>
+          ))}
+        </div>
+        {pick && (
+          <button className={s.clear} onClick={() => setPick(null)}>
+            すべてのコースを表示
+          </button>
+        )}
+
+        <div className={s.months}>
+          {shown.map((ym, idx) => {
+            const [y, m] = ym.split('-').map(Number);
+            const first = new Date(Date.UTC(y, m - 1, 1)).getUTCDay();
+            const days = new Date(Date.UTC(y, m, 0)).getUTCDate();
+            const isNow = !!today && today.y === y && today.m === m;
+            const isPast = !!today && (y < today.y || (y === today.y && m < today.m));
+            const list: { d: number; kind: 'off' | 'ev' | 'note'; text: string }[] = [];
+            const cells = [];
+            for (let i = 0; i < first; i++) cells.push(<div key={`b${i}`} />);
+            for (let d = 1; d <= days; d++) {
+              const key = `${ym}-${pad(d)}`;
+              const w = (first + d - 1) % 7;
+              const hits = byDate[key] ?? [];
+              const off = closed[key] !== undefined && cls.weekdays.includes(w) && hits.length === 0;
+              const ev = events[key];
+              const cn = [s.d, w === 0 ? s.su : w === 6 ? s.sa : ''];
+              let style: React.CSSProperties = {};
+              if (off) {
+                cn.push(s.off);
+                list.push({ d, kind: 'off', text: `お休み${closed[key] && closed[key] !== '休み' ? `（${closed[key]}）` : ''}` });
+              } else if (hits.length) {
+                cn.push(s.cls);
+                const cols = hits.map((h) => h.color);
+                const bg = cols.length === 1
+                  ? cols[0]
+                  : `conic-gradient(${cols.map((c, i) => `${c} ${(i * 100) / cols.length}% ${((i + 1) * 100) / cols.length}%`).join(',')})`;
+                style = { ['--bg' as string]: bg };
+                if (pick && !hits.some((h) => h.id === pick)) cn.push(s.dim);
+              }
+              if (ev) {
+                cn.push(s.ev);
+                ev.forEach((t) => list.push({ d, kind: 'ev', text: t }));
+              }
+              if (isNow && today!.d === d) cn.push(s.today);
+              cells.push(
+                <div key={d} className={cn.join(' ')} style={style}>
+                  {d}
+                </div>
+              );
+            }
+            const monthNotes = notes[ym] ?? [];
+            return (
+              <section key={ym} id={isNow ? 'schedule-now' : undefined} className={`${s.month} ${isNow ? s.now : ''} ${isPast ? s.past : ''}`}>
+                <span className={`${s.tape} ${TAPES[idx % 3]}`} />
+                <div className={s.mh}>
+                  <span className={s.m}>{m}月</span>
+                  <span className={s.en}>{EN[m - 1]}</span>
+                  {isNow && <span className={s.badge}>今月</span>}
+                </div>
+                <div className={s.grid}>
+                  {DOW.map((w, i) => (
+                    <div key={w} className={`${s.dow} ${i === 0 ? s.su : i === 6 ? s.sa : ''}`}>{w}</div>
+                  ))}
+                  {cells}
+                </div>
+                {(list.length > 0 || monthNotes.length > 0) && (
+                  <div className={s.notes}>
+                    {list.map((n, i) => (
+                      <div key={i} className={n.kind === 'ev' ? s.nEv : s.nOff}>
+                        <span className={s.k}>{n.d}日</span>
+                        <span>{n.kind === 'ev' ? `★ ${n.text}` : n.text}</span>
+                      </div>
+                    ))}
+                    {monthNotes.map((t, i) => (
+                      <p key={`n${i}`} className={s.nNote}>{t}</p>
+                    ))}
+                  </div>
+                )}
+              </section>
+            );
+          })}
+        </div>
+
+        <div className={s.guide}>
+          <span className={`${s.tape} ${s.tapeTeal}`} />
+          <h2>ご案内</h2>
+          <ul>
+            <li>お休みのときは、振替受講ができます（事前にLINEでご連絡ください）。</li>
+            <li>色のついた日が授業日です。コースを押すと、そのコースの日だけが光ります。</li>
+            <li>「休」の日はお休みです。★はイベントの日です。</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  );
+}

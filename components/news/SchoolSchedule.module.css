@@ -1,0 +1,87 @@
+/* スクール予定表（/news/schedule）。CLAFT＝昼の声：クラフト紙・テープ・蛍光マーカー */
+.page {
+  --paper: #fdf6e7;
+  --card: #fffdf6;
+  --kraft: #e9d7b5;
+  --ink: #0f2422;
+  --sub: #5b6b69;
+  --line: #e6dcc6;
+  --sun: #e0584a;
+  --sat: #3b7fc4;
+  --zen: var(--font-zen), 'Zen Maru Gothic', sans-serif;
+  background: var(--paper);
+  background-image: radial-gradient(rgba(120, 90, 40, 0.07) 1px, transparent 1.2px);
+  background-size: 14px 14px;
+  color: var(--ink);
+  min-height: 100vh;
+}
+.wrap { max-width: 520px; margin: 0 auto; padding: 14px 14px 64px; }
+.back { font-family: var(--zen); font-size: 13px; margin-bottom: 6px; }
+.back a { color: var(--sub); text-decoration: none; }
+
+.header { text-align: center; margin: 6px 0 16px; }
+.school { font-family: var(--zen); font-size: 13px; color: var(--sub); letter-spacing: 0.08em; }
+.h1 { font-family: var(--zen); font-weight: 900; font-size: 30px; margin: 4px 0 0; letter-spacing: 0.04em; }
+.mk { background: linear-gradient(transparent 58%, rgba(52, 198, 190, 0.45) 58%); padding: 0 4px; }
+.years { display: inline-flex; gap: 6px; margin-top: 12px; background: var(--kraft); padding: 4px; border-radius: 999px; }
+.years button { font-family: var(--zen); font-weight: 700; font-size: 15px; border: 0; background: transparent; color: var(--ink); padding: 6px 16px; border-radius: 999px; cursor: pointer; }
+.years button.on { background: var(--card); box-shadow: 0 2px 0 rgba(0, 0, 0, 0.12); }
+
+.tape { position: absolute; width: 74px; height: 20px; top: -9px; left: 50%; transform: translateX(-50%) rotate(-3deg); }
+.tapeYellow { background: rgba(255, 214, 107, 0.75); }
+.tapeTeal { background: rgba(52, 198, 190, 0.55); }
+.tapePink { background: rgba(239, 125, 107, 0.5); }
+
+.event { position: relative; background: var(--card); padding: 10px; margin: 8px 2px 22px; border-radius: 6px; box-shadow: 0 3px 0 rgba(90, 60, 20, 0.12); transform: rotate(-0.6deg); }
+.event img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 4px; }
+
+.tabs { display: flex; gap: 6px; position: sticky; top: 0; z-index: 5; background: var(--paper); padding: 8px 0 10px; }
+.tabs button { flex: 1; font-family: var(--zen); font-weight: 700; font-size: 13.5px; line-height: 1.25; border: 2px solid var(--ink); background: var(--card); color: var(--ink); padding: 9px 4px; border-radius: 12px; cursor: pointer; box-shadow: 0 3px 0 var(--ink); transition: transform 0.08s; }
+.tabs button.on { background: var(--tc); color: #fff; }
+.tabs button:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--ink); }
+
+.info { background: var(--card); border-left: 5px solid var(--tc); border-radius: 8px; padding: 10px 12px; font-size: 13px; line-height: 1.7; margin: 4px 0 6px; }
+.hint { font-family: var(--zen); font-size: 13px; color: var(--sub); margin: 6px 2px 8px; }
+.chips { display: flex; flex-direction: column; gap: 8px; margin-bottom: 8px; }
+.chip { display: flex; align-items: center; gap: 10px; text-align: left; width: 100%; border: 2px solid transparent; background: var(--card); border-radius: 14px; padding: 9px 12px; cursor: pointer; box-shadow: 0 2px 0 rgba(90, 60, 20, 0.12); color: var(--ink); transition: all 0.15s; }
+.dot { flex: none; width: 30px; height: 30px; border-radius: 50%; background: var(--c); color: #fff; font-family: var(--zen); font-weight: 900; font-size: 14px; display: flex; align-items: center; justify-content: center; }
+.nm { display: block; font-family: var(--zen); font-weight: 700; font-size: 15px; }
+.tm { display: block; font-size: 12px; color: var(--sub); line-height: 1.45; }
+.chip.on { border-color: var(--c); background: color-mix(in srgb, var(--c) 14%, var(--card)); }
+.picking .chip:not(.on) { opacity: 0.5; }
+.clear { font-family: var(--zen); font-size: 12.5px; border: 0; background: none; color: var(--sub); text-decoration: underline; cursor: pointer; padding: 2px; }
+
+.months { display: grid; gap: 22px; margin-top: 20px; }
+.month { position: relative; background: var(--card); border-radius: 10px; padding: 16px 12px 12px; box-shadow: 0 3px 0 rgba(90, 60, 20, 0.12); scroll-margin-top: 80px; }
+.month:nth-child(odd) { transform: rotate(-0.4deg); }
+.month:nth-child(even) { transform: rotate(0.35deg); }
+.month.past { opacity: 0.5; }
+.month.now { box-shadow: 0 0 0 3px var(--brand, #34c6be), 0 3px 0 rgba(90, 60, 20, 0.12); }
+.mh { display: flex; align-items: baseline; gap: 8px; margin: 2px 4px 10px; }
+.m { font-family: var(--zen); font-weight: 900; font-size: 26px; }
+.en { font-family: var(--zen); font-size: 12px; color: var(--sub); letter-spacing: 0.12em; text-transform: uppercase; }
+.badge { margin-left: auto; font-family: var(--zen); font-size: 11.5px; font-weight: 700; background: var(--brand, #34c6be); color: #fff; padding: 2px 8px; border-radius: 999px; }
+
+.grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 3px; text-align: center; }
+.dow { font-family: var(--zen); font-size: 11.5px; font-weight: 700; color: var(--sub); padding-bottom: 3px; }
+.d { position: relative; aspect-ratio: 1; display: flex; align-items: center; justify-content: center; font-family: var(--zen); font-weight: 700; font-size: 14.5px; border-radius: 50%; transition: all 0.15s; }
+.su { color: var(--sun); }
+.sa { color: var(--sat); }
+.d.cls { color: #fff; background: var(--bg); }
+.d.dim { background: transparent; color: #c9c1ad; }
+.d.dim::after { content: ''; position: absolute; inset: 18%; border-radius: 50%; border: 2px dotted #ddd3bc; }
+.d.off { color: #b9b09c; }
+.d.off::before { content: '休'; position: absolute; bottom: -2px; right: 0; font-size: 9px; background: #8d8576; color: #fff; border-radius: 4px; padding: 0 3px; line-height: 14px; }
+.d.ev::after { content: '★'; position: absolute; top: -4px; right: -2px; font-size: 12px; color: #f5a623; text-shadow: 0 0 2px #fff; border: 0; inset: auto; }
+.d.today { outline: 2.5px solid var(--ink); outline-offset: 1px; }
+
+.notes { margin: 10px 4px 0; padding: 8px 0 0; border-top: 1.5px dashed var(--line); font-size: 12.5px; line-height: 1.7; }
+.notes > div { display: flex; gap: 8px; }
+.k { font-family: var(--zen); font-weight: 700; flex: none; width: 3.4em; }
+.nEv { color: #b36b00; }
+.nOff { color: #6b6458; }
+.nNote { margin: 6px 0 0; padding: 6px 10px; background: #fff3c4; border-radius: 8px; color: #6b5200; font-size: 12.5px; }
+
+.guide { position: relative; margin-top: 30px; background: var(--card); border-radius: 10px; padding: 20px 16px 14px; box-shadow: 0 3px 0 rgba(90, 60, 20, 0.12); }
+.guide h2 { font-family: var(--zen); font-size: 18px; margin: 0 0 8px; }
+.guide ul { margin: 0; padding-left: 1.2em; font-size: 13.5px; line-height: 1.9; list-style: disc; }
