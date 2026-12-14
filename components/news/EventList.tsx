@@ -14,7 +14,7 @@ function getMonthGroup(isoDate: string): string {
   const diff = eventMonth - thisMonth;
   if (diff === 0) return '今月';
   if (diff === 1) return '来月';
-  return `${date.getFullYear()}年${date.getMonth() + 1}月以降`;
+  return `${date.getFullYear()}年${date.getMonth() + 1}月`;
 }
 
 export default function EventList({ events }: Props) {
@@ -39,7 +39,7 @@ export default function EventList({ events }: Props) {
   // 月ごとにグルーピング（Map は挿入順を保持）
   const groups = new Map<string, CalendarEvent[]>();
   for (const event of events) {
-    const key = getMonthGroup(event.start);
+    const key = event.start.slice(0, 7);
     const bucket = groups.get(key);
     if (bucket) bucket.push(event);
     else groups.set(key, [event]);
@@ -47,8 +47,10 @@ export default function EventList({ events }: Props) {
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '28px' }}>
-      {[...groups.entries()].map(([label, groupEvents]) => (
-        <div key={label}>
+      {[...groups.entries()].map(([ym, groupEvents]) => {
+        const label = getMonthGroup(ym + '-01');
+        return (
+        <div key={ym} id={`events-${ym}`} style={{ scrollMarginTop: '90px' }}>
           {/* 月グループ見出し */}
           <div
             style={{
@@ -78,7 +80,7 @@ export default function EventList({ events }: Props) {
                 fontWeight: 700,
               }}
             >
-              {label}
+              {label}{(label === '今月' || label === '来月') && `（${Number(ym.slice(5))}月）`}
             </span>
             <div
               aria-hidden="true"
@@ -93,7 +95,8 @@ export default function EventList({ events }: Props) {
             ))}
           </div>
         </div>
-      ))}
+        );
+      })}
     </div>
   );
 }

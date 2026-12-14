@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
-import { SCHOOL_CLASSES, EVENT_IMAGE_DRIVE_ID } from '@/lib/schoolSchedule';
+import { HOLIDAYS, SCHOOL_CLASSES, EVENT_IMAGE_DRIVE_ID } from '@/lib/schoolSchedule';
 import s from './SchoolSchedule.module.css';
 
 type Props = {
@@ -125,6 +125,19 @@ export default function SchoolScheduleClient({ months, courseDates, closed, even
           </button>
         )}
 
+        {clsId === 'jikoryoku' && (
+          <aside className={s.notice}>
+            <h2>自考力・FirstSTEAMを受講されている方へ</h2>
+            <p>自考力キッズとFirstSTEAMは、授業日程が共通です。受講されているクラスによって授業内容が異なります。</p>
+            <dl>
+              <dt>自考力キッズ</dt>
+              <dd>パズル・ロボット・プログラミング</dd>
+              <dt>FirstSTEAM</dt>
+              <dd>デジタルアート・ブロック造形・ロボットプログラミング・サイエンス工作</dd>
+            </dl>
+            <p>※他のクラスでの振替受講も可能です。事前にLINEでご連絡ください。</p>
+          </aside>
+        )}
         <div className={s.months}>
           {shown.map((ym, idx) => {
             const [y, m] = ym.split('-').map(Number);
@@ -156,13 +169,14 @@ export default function SchoolScheduleClient({ months, courseDates, closed, even
                 if (pick && !hits.some((h) => h.id === pick)) cn.push(s.dim);
               }
               if (ev) {
-                cn.push(s.ev);
                 ev.forEach((t) => list.push({ d, kind: 'ev', text: t }));
               }
+              if (HOLIDAYS.has(key)) cn.push(s.holiday);
               if (isNow && today!.d === d) cn.push(s.today);
               cells.push(
                 <div key={d} className={cn.join(' ')} style={style}>
-                  {d}
+                  <span>{d}</span>
+                  {ev && <span className={s.star} aria-label="イベント">★</span>}
                 </div>
               );
             }
@@ -193,6 +207,11 @@ export default function SchoolScheduleClient({ months, courseDates, closed, even
                       <p key={`n${i}`} className={s.nNote}>{t}</p>
                     ))}
                   </div>
+                )}
+                {list.some(n => n.kind === 'ev') && (
+                  <Link className={s.check} prefetch={false} href={`/news?month=${ym}#events-${ym}`}>
+                    {m}月のイベントをチェック <span aria-hidden="true">→</span>
+                  </Link>
                 )}
               </section>
             );

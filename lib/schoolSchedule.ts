@@ -38,8 +38,8 @@ export const SCHOOL_CLASSES: SchoolClass[] = [
   },
   {
     id: 'jikoryoku',
-    name: '自考力キッズ',
-    color: '#6fb98a',
+    name: '自考力・FirstSTEAM',
+    color: '#ED7DA6',
     weekdays: [3, 6],
     courses: [
       { id: 'jw123', label: '水', name: '水曜 1・2・3週', time: '16:30〜18:00（うち60分間）', color: '#4fbfd6' },
@@ -47,19 +47,16 @@ export const SCHOOL_CLASSES: SchoolClass[] = [
       { id: 'js234', label: '土', name: '土曜 2・3・4週', time: '13:30〜14:30', color: '#ef7d6b' },
     ],
   },
-  {
-    id: 'digisoro',
-    name: 'デジそろ',
-    color: '#9077c9',
-    weekdays: [3, 6],
-    info: 'ログインから50分間／4回 5,000円（期限6週間）。水曜・土曜の授業日に受講できます。',
-    courses: [
-      { id: 'jw123', label: '水', name: '水曜 1・2・3週', time: '16:30〜18:00', color: '#4fbfd6' },
-      { id: 'js124', label: '土', name: '土曜 1・2・4週', time: '10:30〜11:30 ／ 15:30〜16:30', color: '#f5a623' },
-      { id: 'js234', label: '土', name: '土曜 2・3・4週', time: '13:30〜14:30', color: '#ef7d6b' },
-    ],
-  },
+
 ];
+
+// 掲載期間（2026年12月〜2027年12月）の祝日・振替休日
+export const HOLIDAYS = new Set([
+  '2027-01-01', '2027-01-11', '2027-02-11', '2027-02-23',
+  '2027-03-21', '2027-03-22', '2027-04-29', '2027-05-03',
+  '2027-05-04', '2027-05-05', '2027-07-19', '2027-08-11',
+  '2027-09-20', '2027-09-23', '2027-10-11', '2027-11-03', '2027-11-23',
+]);
 
 export const SCHEDULE = schedule as {
   months: string[]; // 'YYYY-MM'

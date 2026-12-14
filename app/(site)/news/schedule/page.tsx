@@ -9,7 +9,7 @@ export const revalidate = 600;
 export const metadata: Metadata = {
   title: 'スクール予定表',
   description:
-    'エジソンアカデミー本校（エジソン・CLAFT／自考力キッズ／デジそろ）の授業日・お休み・イベントをまとめたスクール予定表です。',
+    'エジソンアカデミー本校（エジソン・CLAFT／自考力・FirstSTEAM）の授業日・お休み・イベントをまとめたスクール予定表です。',
 };
 
 /** 予定の日付（YYYY-MM-DD）を、終日予定は終わりの前日まで並べて返す */
