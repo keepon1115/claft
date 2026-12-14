@@ -9,7 +9,7 @@ type Props = {
   months: string[]; // 'YYYY-MM'
   courseDates: Record<string, string[]>;
   closed: Record<string, string>;
-  events: Record<string, string[]>;
+  events: Record<'keepon' | 'claft', Record<string, string[]>>;
   notes: Record<string, string[]>;
 };
 
@@ -43,6 +43,7 @@ export default function SchoolScheduleClient({ months, courseDates, closed, even
     if (el) setTimeout(() => el.scrollIntoView({ behavior: 'smooth', block: 'center' }), 300);
   }, [today]);
 
+  const includeClaft = clsId === 'edison';
   const cls = SCHOOL_CLASSES.find((c) => c.id === clsId)!;
 
   // 日付 → その日にあるコース
@@ -140,7 +141,7 @@ export default function SchoolScheduleClient({ months, courseDates, closed, even
         <div className={s.months}>
           {shown.map((ym, idx) => {
             const [y, m] = ym.split('-').map(Number);
-            const eventHref = `/news?month=${ym}#events-${ym}`;
+            const eventHref = `/news?month=${ym}${includeClaft ? '&source=claft' : ''}#events-${ym}`;
             const first = new Date(Date.UTC(y, m - 1, 1)).getUTCDay();
             const days = new Date(Date.UTC(y, m, 0)).getUTCDate();
             const isNow = !!today && today.y === y && today.m === m;
@@ -153,7 +154,9 @@ export default function SchoolScheduleClient({ months, courseDates, closed, even
               const w = (first + d - 1) % 7;
               const hits = byDate[key] ?? [];
               const off = closed[key] !== undefined && cls.weekdays.includes(w) && hits.length === 0;
-              const ev = events[key];
+              const ev = includeClaft
+                ? [...new Set([...(events.keepon[key] ?? []), ...(events.claft[key] ?? [])])]
+                : events.keepon[key];
               const cn = [s.d, w === 0 ? s.su : w === 6 ? s.sa : ''];
               let style: React.CSSProperties = {};
               if (off) {
@@ -168,12 +171,12 @@ export default function SchoolScheduleClient({ months, courseDates, closed, even
                 style = { ['--bg' as string]: bg };
                 if (pick && !hits.some((h) => h.id === pick)) cn.push(s.dim);
               }
-              if (ev) {
+              if (ev?.length) {
                 ev.forEach((t) => list.push({ d, kind: 'ev', text: t }));
               }
               if (HOLIDAYS.has(key)) cn.push(s.holiday);
               if (isNow && today!.d === d) cn.push(s.today);
-              cells.push(ev ? (
+              cells.push(ev?.length ? (
                 <Link key={d} className={`${cn.join(' ')} ${s.eventDay}`} style={style}
                   href={eventHref} prefetch={false} aria-label={`${m}月${d}日、${ev.join('、')}。${m}月のイベントをチェック`}>
                   <span>{d}</span>

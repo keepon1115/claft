@@ -13,10 +13,11 @@ export const metadata: Metadata = {
 };
 
 export default async function NewsPage({ searchParams }: {
-  searchParams: Promise<{ month?: string }>;
+  searchParams: Promise<{ month?: string; source?: string }>;
 }) {
-  const { month } = await searchParams;
+  const { month, source } = await searchParams;
   const target = typeof month === 'string' && /^20\d{2}-(0[1-9]|1[0-2])$/.test(month) ? month : undefined;
+  const initialFilter = target && source === 'claft' ? 'claft' : 'keepon';
   const upcoming = getUpcomingEvents();
   // 予定表からは、通常の取得件数に入らない月や終了したイベントも表示する。
   const selected = target && await getEventsBetween(
@@ -32,7 +33,7 @@ export default async function NewsPage({ searchParams }: {
 
   return (
     <MobileContainer>
-      <NewsClient events={events} key={target} fetchError={selected ? selected.error : error} />
+      <NewsClient events={events} key={`${target}-${initialFilter}`} initialFilter={initialFilter} fetchError={selected ? selected.error : error} />
     </MobileContainer>
   );
 }

@@ -32,12 +32,11 @@ export default async function SchoolSchedulePage() {
   const [ly, lm] = last.split('-').map(Number);
   const { events } = await getEventsBetween(
     new Date(`${first}-01T00:00:00+09:00`),
-    new Date(Date.UTC(ly, lm, 1) - 9 * 3600 * 1000),
-    'keepon'
+    new Date(Date.UTC(ly, lm, 1) - 9 * 3600 * 1000)
   );
 
   const closed: Record<string, string> = { ...SCHEDULE.closed };
-  const marks: Record<string, string[]> = {};
+  const marks: Record<'keepon' | 'claft', Record<string, string[]>> = { keepon: {}, claft: {} };
   for (const ev of events) {
     const title = ev.title.trim();
     const days = eventDays(ev.start, ev.end, ev.allDay);
@@ -46,7 +45,7 @@ export default async function SchoolSchedulePage() {
       for (const d of days) closed[d] = closed[d] || reason || '休み';
       continue;
     }
-    for (const d of days) (marks[d] ??= []).push(title);
+    for (const d of days) (marks[ev.source][d] ??= []).push(title);
   }
 
   return (
