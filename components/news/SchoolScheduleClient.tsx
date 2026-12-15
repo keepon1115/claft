@@ -126,6 +126,11 @@ export default function SchoolScheduleClient({ months, courseDates, closed, even
           </button>
         )}
 
+        {clsId === 'edison' && (
+          <aside className={`${s.notice} ${s.noticeTeal}`}>
+            <p>CLAFTは、スクールが空いている曜日であればいつ来てもらっても構いません。自分自身で課題を設定し、学びを進めていってください。</p>
+          </aside>
+        )}
         {clsId === 'jikoryoku' && (
           <aside className={s.notice}>
             <p>自考力キッズとFirstSTEAMは、授業日程が共通です。受講されているクラスによって授業内容が異なります。</p>
