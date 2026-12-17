@@ -8,6 +8,7 @@ export type ChokottoTopic = {
 };
 
 export const CHOKOTTO_TOPICS: ChokottoTopic[] = [
+  { no: 'Yo134', title: '2026年、じぶんの"ちょっと変わったな"', formUrl: 'https://forms.gle/y4tf35tHkUfHqPjM9' },
   { no: 'Yo133', title: '最強に楽しい冬休み', formUrl: 'https://forms.gle/q9cn1Q9ZFVQSX3uVA' },
   { no: 'Yo132', title: 'スクールに来て「たのしいな〜！」と思う瞬間は、どんなとき？', formUrl: 'https://forms.gle/2S4phQarmn1Dc1v67' },
   { no: 'Yo131', title: '飲食店に行ったとき、「こんなロボットがあったら最高なのに！」って思うものは何ですか？（例）注文した料理をとどけてくれるロボット', formUrl: 'https://forms.gle/Nr6kADAqocy8BGg18' },
