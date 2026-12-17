@@ -1276,9 +1276,9 @@ export default function MujintoPage() {
               height={720}
             />
           </div>
-          <h2 className="mj-next-title craft-misprint">4日目は、2月某日の予定です！</h2>
+          <h2 className="mj-next-title craft-misprint">4日目は、2月20日(土)です！</h2>
           <div className="mj-next-card craft-paper craft-paper--warm reveal">
-            <p className="mj-next-card-sub">日時・内容は決まり次第ご案内します。</p>
+            <p className="mj-next-card-sub">時間は14:30〜16:30。内容は決まり次第ご案内します。</p>
             <a href={FORM_URL} target="_blank" rel="noopener noreferrer" className="craft-sticker">
               4日目に申し込む
             </a>
