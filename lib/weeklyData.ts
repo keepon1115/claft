@@ -10,6 +10,7 @@ export interface WeeklyIssue {
 }
 
 export const weeklyIssues: WeeklyIssue[] = [
+  { id: 'w-172', date: '2026-12-18', title: 'Weekly KEEPON 第172号', canvaUrl: 'https://keepon.my.canva.site/weekly-keepon12-18' },
   { id: 'w-171', date: '2026-12-11', title: 'Weekly KEEPON 第171号', canvaUrl: 'https://keepon.my.canva.site/weekly-keepon12-11' },
   { id: 'w-170', date: '2026-12-04', title: 'Weekly KEEPON 第170号', canvaUrl: 'https://keepon.my.canva.site/weekly-keepon12-4' },
   { id: 'w-169', date: '2026-11-27', title: 'Weekly KEEPON 第169号', canvaUrl: 'https://keepon.my.canva.site/weekly-keepon11-27' },
