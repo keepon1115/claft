@@ -108,32 +108,28 @@ export function BookingForm({ initialSlots, question, choices }: Props) {
         </div>
       </fieldset>
 
-      <fieldset>
-        <legend className={stepTitle}><span className={stepNo}>02</span>はじまる時間</legend>
-        <div className="grid grid-cols-3 gap-2 sm:grid-cols-4" role="radiogroup" aria-label="はじまる時間">
-          {times.map((t) => {
-            const on = t === time;
-            return (
-              <button
-                key={t}
-                type="button"
-                role="radio"
-                aria-checked={on}
-                onClick={() => setTime(t)}
-                className={`min-h-14 rounded-xl border-2 px-2 transition-colors ${
-                  on ? 'border-brand bg-brand text-white' : 'border-black/10 bg-white text-ink-900 hover:border-brand'
-                }`}
-              >
-                <span className="block text-[length:var(--text-base)] font-bold leading-tight">{t}</span>
-                <span className={`block text-xs leading-tight ${on ? 'text-white/85' : 'text-ink-500'}`}>〜{endOf(t)}</span>
-              </button>
-            );
-          })}
+      <div>
+        <label htmlFor="cm-time" className={stepTitle}><span className={stepNo}>02</span>はじまる時間</label>
+        <div className="relative">
+          <select
+            id="cm-time"
+            value={time}
+            onChange={(e) => setTime(e.target.value)}
+            className="min-h-14 w-full appearance-none rounded-xl border-2 border-black/10 bg-white py-3 pl-4 pr-12 text-base text-ink-900 focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20"
+          >
+            <option value="">時間をお選びください</option>
+            {times.map((t) => (
+              <option key={t} value={t}>{t}〜{endOf(t)}</option>
+            ))}
+          </select>
+          <svg aria-hidden="true" viewBox="0 0 20 20" className="pointer-events-none absolute right-4 top-1/2 size-5 -translate-y-1/2 text-[var(--brand-deep)]" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+            <path d="M5 7.5l5 5 5-5" />
+          </svg>
         </div>
-      </fieldset>
+      </div>
 
       <div>
-        <label htmlFor="cm-name" className={stepTitle}><span className={stepNo}>03</span>生徒さんのお名前</label>
+        <label htmlFor="cm-name" className={stepTitle}><span className={stepNo}>03</span>スクール生の名前</label>
         <input
           id="cm-name"
           value={name}
@@ -148,7 +144,7 @@ export function BookingForm({ initialSlots, question, choices }: Props) {
       <fieldset>
         <legend className={stepTitle}>
           <span className={stepNo}>04</span>
-          <span>{question}<span className="ml-1 text-[length:var(--text-sm)] font-normal text-ink-500">（なくても大丈夫です）</span></span>
+          <span>{question}</span>
         </legend>
         {choices.length > 0 && (
           <div className="mb-3 flex flex-wrap gap-2">
@@ -175,7 +171,7 @@ export function BookingForm({ initialSlots, question, choices }: Props) {
           onChange={(e) => setText(e.target.value)}
           maxLength={400}
           rows={3}
-          aria-label="ひとこと"
+          aria-label={question}
           placeholder="ひとことでも大丈夫です"
           className="w-full rounded-xl border-2 border-black/10 bg-white p-4 text-base focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20"
         />
@@ -199,7 +195,7 @@ export function BookingForm({ initialSlots, question, choices }: Props) {
           {pending ? '保存しています…' : 'この日時で予約する'}
         </button>
         {!name.trim() && day && time && (
-          <p className="mt-3 text-center text-[length:var(--text-sm)] text-ink-500">お名前を入れると予約できます</p>
+          <p className="mt-3 text-center text-[length:var(--text-sm)] text-ink-500">名前を入れると予約できます</p>
         )}
       </div>
     </form>

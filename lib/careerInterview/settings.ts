@@ -11,8 +11,8 @@ export const TEMPLATE_LABELS: Record<TemplateKey, string> = {
 
 export const TEMPLATE_KEYS = Object.keys(TEMPLATE_LABELS) as TemplateKey[];
 
-export const DEFAULT_QUESTION = '面談で話してみたいことはありますか？';
-export const DEFAULT_CHOICES = ['進路や受験のこと', '好きなこと・気になっていること', 'CLAFTでやってみたいこと', 'まだ決まっていない'];
+export const DEFAULT_QUESTION = '2026年一番頑張った瞬間はなんですか？';
+export const DEFAULT_CHOICES: string[] = [];
 
 export const DEFAULT_TEMPLATES: Record<TemplateKey, string> = {
   invite: `キャリア面談のご案内です。
@@ -66,7 +66,7 @@ export function resolveSettings(row: CareerSettingsRow | null): CareerSettings {
   const templates = { ...DEFAULT_TEMPLATES };
   for (const key of TEMPLATE_KEYS) {
     const v = row?.templates?.[key];
-    if (typeof v === 'string' && v.trim()) templates[key] = v;
+    if (typeof v === 'string' && v.trim()) templates[key] = v.replace(/\r\n/g, '\n');
   }
   return {
     question: row?.question?.trim() || DEFAULT_QUESTION,

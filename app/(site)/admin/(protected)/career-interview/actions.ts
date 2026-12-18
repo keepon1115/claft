@@ -147,7 +147,7 @@ export async function saveSettings(formData: FormData) {
 
   const templates: Record<string, string> = {};
   for (const key of TEMPLATE_KEYS) {
-    const body = String(formData.get(`tpl_${key}`) ?? '').trim().slice(0, 2000);
+    const body = String(formData.get(`tpl_${key}`) ?? '').replace(/\r\n/g, '\n').trim().slice(0, 2000);
     // 空欄や初期の文面のままなら保存しない（初期値の改善がそのまま反映されるように）
     if (body && body !== DEFAULT_TEMPLATES[key]) templates[key] = body;
   }
