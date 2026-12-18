@@ -196,7 +196,8 @@ export const coursesJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'ItemList',
   name: 'CLAFTのコースと料金',
-  itemListElement: courses.map((c, i) => ({
+  // マイクラコース非表示中: 戻すときは filter を外す
+  itemListElement: courses.filter((c) => c.id !== 'minecraft').map((c, i) => ({
     '@type': 'ListItem',
     position: i + 1,
     item: courseJsonLd(c),

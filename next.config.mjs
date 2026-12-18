@@ -36,6 +36,8 @@ const nextConfig = {
         destination: 'https://claft.keeponlearning.fun/:path*',
         permanent: true,
       },
+      // マイクラコース非表示中: 再公開するときはこの転送を消す（コード内を「マイクラコース非表示中」で検索）
+      { source: '/minecraft', destination: '/courses', permanent: false },
     ];
   },
   async headers() {

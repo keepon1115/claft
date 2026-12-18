@@ -24,7 +24,7 @@ const STATIC_PATHS = [
   '/career',
   '/pbl',
   '/jibun-craft',
-  '/minecraft',
+  // マイクラコース非表示中: '/minecraft',
   '/english-steam',
   '/keepon-lab',
   '/play-claft',

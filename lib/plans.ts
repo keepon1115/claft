@@ -62,13 +62,15 @@ export const plans: Plan[] = [
     tabLabel: '通学',
     label: '大阪府八尾市',
     includes: ['yononaka', 'futurecraft', 'pbl', 'jibun-craft'],
-    options: [courseOption('english-steam'), courseOption('minecraft'), courseOption('robot')],
+    // マイクラコース非表示中: 戻すときは courseOption('minecraft') を英会話の次に足す
+    options: [courseOption('english-steam'), courseOption('robot')],
   }),
   plan('online', 'claft-online', {
     tabLabel: 'オンライン',
     label: '全国どこからでも',
     includes: ['yononaka', 'pbl', 'jibun-craft'],
-    options: [courseOption('english-steam'), courseOption('minecraft')],
+    // マイクラコース非表示中: 戻すときは courseOption('minecraft') を英会話の次に足す
+    options: [courseOption('english-steam')],
   }),
   plan('yononaka', 'yononaka-course', {
     tabLabel: 'Yononaka',

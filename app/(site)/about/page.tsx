@@ -105,11 +105,13 @@ export default function AboutPage(){
                 自分の「好き」や「気になる」から自由に創って発表します。<br/>
                 ▶ <Link href="/pbl" className="text-[var(--brand)] no-underline hover:underline">PBLコースを詳しく見る</Link>
               </li>
+              {/* マイクラコース非表示中
               <li>
                 <strong className="emphasis">マイクラSDGsコース（小学生向け）</strong><br/>
                 マイクラでSDGsをテーマに、自分の世界観を表現します。<br/>
                 ▶ <Link href="/minecraft" className="text-[var(--brand)] no-underline hover:underline">マイクラSDGsコースを詳しく見る</Link>
               </li>
+              */}
             </ul>
           </div>
         </div>

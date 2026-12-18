@@ -406,7 +406,7 @@ export default function ContactPage() {
                               <option value="" disabled>選択してください</option>
                               <option>キャリアコース（PBL・Yononaka・ミライクラフト・ジブンクラフト）</option>
                               <option>英会話コース</option>
-                              <option>マイクラコース</option>
+                              {/* マイクラコース非表示中: <option>マイクラコース</option> */}
                               <option>ロボットコース</option>
                               <option>未定（相談したい）</option>
                             </select>

@@ -68,7 +68,7 @@ export const navItems: NavItem[] = [
     children: [
       { label: 'キャリアコース', href: '/career' },
       { label: '英会話コース', href: '/english-steam' },
-      { label: 'マイクラコース', href: '/minecraft' },
+      // マイクラコース非表示中: { label: 'マイクラコース', href: '/minecraft' },
       { label: 'ロボットコース', href: '/robot' },
     ]
   },
