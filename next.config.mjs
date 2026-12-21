@@ -40,8 +40,16 @@ const nextConfig = {
       { source: '/minecraft', destination: '/courses', permanent: false },
     ];
   },
+  // お年玉ガチャ2027: メニューには出さず、URLを知っている人だけが開く（検索にも出さない）
+  async rewrites() {
+    return [{ source: '/otoshidama-gacha', destination: '/assets/otoshidama-2027/gacha.html' }];
+  },
   async headers() {
     return [
+      ...['/otoshidama-gacha', '/assets/otoshidama-2027/:path*'].map((source) => ({
+        source,
+        headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }],
+      })),
       {
         source: '/(.*)',
         headers: [
