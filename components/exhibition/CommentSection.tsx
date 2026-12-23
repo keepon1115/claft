@@ -7,13 +7,20 @@ import { Send, CheckCircle2 } from 'lucide-react';
  * 定型チップ＝「書き出し」。押すと本文の冒頭に入り、続きを自分の言葉で書いてもらう。
  * 末尾のコメントは「何を引き出すためのチップか」の記録（画面には表示しない）。
  */
-const QUICK_CHIPS: { label: string; starter: string }[] = [
+export const QUICK_CHIPS: { label: string; starter: string }[] = [
   { label: 'かたち', starter: 'かたちを見て、' }, // デザイン・色・造形
   { label: 'うごき', starter: 'うごきを見て、' }, // 機構・動作
   { label: 'プログラム', starter: 'プログラムについて、' }, // 制御・ロジック
   { label: 'アイデア', starter: 'そのアイデアは、' }, // 発想・着眼点
   { label: '質問', starter: 'ひとつ聞きたいんだけど、' }, // 質問
 ];
+
+/** 書き出しを本文の冒頭に入れる。既に別の書き出しが入っていれば差し替える */
+export function withStarter(body: string, starter: string): string {
+  const current = body.trimStart();
+  const existing = QUICK_CHIPS.find((c) => current.startsWith(c.starter));
+  return starter + (existing ? current.slice(existing.starter.length) : current);
+}
 
 /**
  * コメント送信専用のミニフォーム。
@@ -28,13 +35,8 @@ export default function CommentSection({ workId }: { workId: string }) {
   const [error, setError] = useState<string | null>(null);
   const textareaRef = useRef<HTMLTextAreaElement>(null);
 
-  /** 書き出しを本文の冒頭に入れる。既に別の書き出しが入っていれば差し替える */
   function applyStarter(starter: string) {
-    const current = body.trimStart();
-    const existing = QUICK_CHIPS.find((c) => current.startsWith(c.starter));
-    const rest = existing ? current.slice(existing.starter.length) : current;
-    const next = starter + rest;
-    setBody(next);
+    setBody(withStarter(body, starter));
     // 書き出しの直後にカーソルを置き、そのまま続きを書けるようにする
     requestAnimationFrame(() => {
       const el = textareaRef.current;

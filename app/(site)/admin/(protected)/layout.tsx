@@ -36,6 +36,9 @@ export default async function AdminLayout({ children }: { children: React.ReactN
             <Link href="/admin/career-interview" className="text-[#1F1810]/70 hover:text-[#E04E2C]">
               キャリア面談
             </Link>
+            <Link href="/admin/robot-vote" className="text-[#1F1810]/70 hover:text-[#E04E2C]">
+              ロボット投票
+            </Link>
           </nav>
           <form action={signOut} className="ml-auto">
             <button type="submit" className="text-xs text-[#1F1810]/50 underline hover:text-[#E04E2C]">

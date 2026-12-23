@@ -2,41 +2,20 @@ import type { CSSProperties } from "react";
 import Link from "next/link";
 import { SectionTitle } from "@/components/craft/SectionTitle";
 import { ArrowRightDoodle } from "@/components/craft/HandDrawn";
-import { DoodleIcon, type DoodleIconName } from "@/components/craft/DoodleIcon";
+import { DoodleIcon } from "@/components/craft/DoodleIcon";
+import { DEPARTMENTS } from "@/lib/robotVote/config";
 
 /* ============================================================
    ロボット発表会 ランディングページ（在校生・保護者向け）
    - クラフトデザインシステム準拠（craft-* 部品＋ なんでも発表会と同じ nd-* レイヤー）
-   - 年3回開催（4月・8月・12月）／2026年8月のテーマ「未来のお仕事ロボット」
+   - 年3回開催（4月・8月・12月）／2026年12月のテーマ「自分だけのロボットを作ろう！」（投票で5部門を表彰）
 ============================================================ */
 
 // メインビジュアルは public/assets/futurecraft/robot-presentation-hero.jpg に配置してください（1600×900 / 16:9 推奨）
 const HERO_IMG = "/assets/futurecraft/robot-presentation-hero.png";
 
-// はじめかたのヒント（8月のテーマ本文から抽出）
-const starters: { icon: DoodleIconName; title: string; desc: string; accentRgb: string; rot: string }[] = [
-  {
-    icon: "wrench",
-    title: "いまのロボットを改造する",
-    desc: "授業で作っているロボットをベースにすれば、改造しやすいかも？",
-    accentRgb: "var(--green-rgb)",
-    rot: "-0.6deg",
-  },
-  {
-    icon: "bulb",
-    title: "ゼロからオリジナルをつくる",
-    desc: "もちろん、ゼロから自分のアイデアでオリジナルロボットを作るのも大歓迎です！",
-    accentRgb: "224 158 22",
-    rot: "0.5deg",
-  },
-  {
-    icon: "compass",
-    title: "いまの仕事から考える",
-    desc: "「この仕事って将来、どうなってるんかな？」「これ不便やけど、ロボット使ったらもっとラクにできるんちゃうかな？」——そんな疑問から。",
-    accentRgb: "var(--pink-rgb)",
-    rot: "-0.4deg",
-  },
-];
+// 部門カードの色（部門の内容は lib/robotVote/config.ts）
+const departmentColors = ["var(--pink-rgb)", "var(--brand-rgb)", "224 158 22", "var(--violet-rgb)", "var(--green-rgb)"];
 
 // この発表会で育つもの
 const growths: { no: string; title: string; desc: string; accentRgb: string; rot: string }[] = [
@@ -65,7 +44,16 @@ const growths: { no: string; title: string; desc: string; accentRgb: string; rot
 
 function WorksButton() {
   return (
-    <Link href="/futurecraft/RobotPresentation2608" className="craft-sticker">
+    <Link href="/futurecraft/RobotPresentation2612" className="craft-sticker">
+      12月の作品一覧・投票
+      <ArrowRightDoodle width={24} />
+    </Link>
+  );
+}
+
+function AugustButton() {
+  return (
+    <Link href="/futurecraft/RobotPresentation2608" className="craft-sticker craft-sticker--ghost">
       8月の作品一覧を見る
       <ArrowRightDoodle width={24} />
     </Link>
@@ -122,11 +110,19 @@ export default function RobotPresentationContent() {
           >
             <div className="nd-info-row">
               <span className="nd-info-label">THEME</span>
-              <p className="nd-info-value">未来のお仕事ロボット（2026年8月）</p>
+              <p className="nd-info-value">自分だけのロボットを作ろう！（2026年12月）</p>
             </div>
             <div className="nd-info-row">
               <span className="nd-info-label">締切</span>
-              <p className="nd-info-value">2026.8.31（月）</p>
+              <p className="nd-info-value">2026.12.28（月）</p>
+            </div>
+            <div className="nd-info-row">
+              <span className="nd-info-label">投票</span>
+              <p className="nd-info-value">2027.1.1（金）〜1.17（日）</p>
+            </div>
+            <div className="nd-info-row">
+              <span className="nd-info-label">結果</span>
+              <p className="nd-info-value">2027.1.22（金）予定</p>
             </div>
             <div className="nd-info-row">
               <span className="nd-info-label">CYCLE</span>
@@ -136,6 +132,7 @@ export default function RobotPresentationContent() {
 
           <div className="nd-cta reveal">
             <WorksButton />
+            <AugustButton />
             <PastButton />
           </div>
         </div>
@@ -209,12 +206,14 @@ export default function RobotPresentationContent() {
         </div>
       </section>
 
-      {/* ========== 8月のテーマ ========== */}
+      {/* ========== 12月のテーマ ========== */}
       <section className="nd-section">
         <div className="container">
           <div className="nd-section-head">
-            <SectionTitle eyebrow="AUGUST THEME ・ 8月のテーマ" variant={3} lineColor="var(--pink)">
-              『未来のお仕事ロボット』
+            <SectionTitle eyebrow="DECEMBER THEME ・ 12月のテーマ" variant={3} lineColor="var(--pink)">
+              自分だけの
+              <br />
+              ロボットを作ろう！
             </SectionTitle>
           </div>
 
@@ -223,32 +222,55 @@ export default function RobotPresentationContent() {
             style={{ "--rot": "-0.5deg" } as CSSProperties}
           >
             <p className="nd-what-body">
-              8月のロボット発表会、テーマは『未来のお仕事ロボット』です。<br />普段テキストで作っているロボットは、困っている人を助けるためのものだったり、工場で実際に使われているものがモデルになっていたりします。なので、授業で作っているロボットをベースにすれば改造しやすいかも？もちろん、ゼロから自分のアイデアでオリジナルロボットを作るのも大歓迎です！
+              テーマは自由！「こんなロボットがあったらいいな」<br />自分のアイデアでカタチにして、みんなに紹介しよう。<br />もちろん先生に相談するのもOK！
             </p>
             <p className="nd-what-body">
-              「未来のお仕事」というテーマですが、いまの仕事をイメージしても大丈夫。<br />「この仕事って将来、どうなってるんかな？」「これ不便やけど、ロボット使ったらもっとラクにできるんちゃうかな？」といった疑問から、新しいお仕事ロボットを作ってください。<br />世の中にはたくさんの仕事があるので、興味のある仕事を調べてみてもおもしろいと思います。
+              1〜2名でオリジナルロボットを作り、特長をアピールしてください！発表動画は2分以内です。発表の方法は、言葉、発表シート、スライドなどどんな形でもOK。
+            </p>
+            <p className="nd-what-body">
+              今年の振り返りのロボットや、カリキュラムを参考にして、自分なりにアレンジしたロボットでもOKです！
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* ========== 5つの部門 ========== */}
+      <section className="nd-section">
+        <div className="container">
+          <div className="nd-section-head">
+            <SectionTitle eyebrow="AWARD ・ 5つの部門" variant={1} lineColor="var(--violet)">
+              オリジナルロボット
+              <br />
+              アワード2026
+            </SectionTitle>
+            <p className="nd-section-lead">
+              投票結果により全5部門の各1位と、部門をまたいで特別賞を3人分表彰します！
             </p>
           </div>
 
-          <div className="nd-themes">
-            {starters.map((s, i) => (
+          <div className="nd-num-list">
+            {DEPARTMENTS.map((d, i) => (
               <div
-                key={s.title}
-                className="nd-theme craft-paper craft-tilt craft-lift reveal"
+                key={d.id}
+                className="nd-num-item craft-paper craft-tilt reveal"
                 style={
                   {
-                    "--rot": s.rot,
-                    "--accent-rgb": s.accentRgb,
+                    "--rot": i % 2 === 0 ? "-0.5deg" : "0.5deg",
+                    "--accent-rgb": departmentColors[i],
                     transitionDelay: `${i * 70}ms`,
                   } as CSSProperties
                 }
               >
-                <span className="nd-theme-icon" aria-hidden="true">
-                  <DoodleIcon name={s.icon} size={32} />
+                <span className="nd-num-no" aria-hidden="true">
+                  {`0${d.id}`}
                 </span>
                 <div>
-                  <h3 className="nd-theme-title">{s.title}</h3>
-                  <p className="nd-theme-body">{s.desc}</p>
+                  <h3 className="nd-num-title">{d.name}</h3>
+                  <p className="nd-num-body">
+                    {d.catch}
+                    <br />
+                    審査ポイント：{d.point}
+                  </p>
                 </div>
               </div>
             ))}
@@ -264,13 +286,14 @@ export default function RobotPresentationContent() {
             style={{ "--rot": "-0.6deg" } as CSSProperties}
           >
             <span className="craft-tape craft-tape--cream" aria-hidden="true" />
-            <h2 className="nd-final-title craft-misprint">自分だけのお仕事ロボットを、作ってみよう！</h2>
+            <h2 className="nd-final-title craft-misprint">自分だけのロボットを、作ってみよう！</h2>
             <p className="nd-final-body">
-              発表の締切は8/31（月）です。<br />参加者には、みんなからのコメントの入った参加賞状が贈られます。<br />
-              これまで授業で学んだことを使って、自分だけのお仕事ロボットを作ってみましょう！
+              申込と制作の締切は12/28（月）です。<br />参加者には、みんなからのコメントの入った参加賞状が贈られます。<br />
+              これまで授業で学んだことを使って、自分だけのロボットを作ってみましょう！
             </p>
             <div className="nd-cta">
               <WorksButton />
+              <AugustButton />
               <PastButton />
             </div>
           </div>

@@ -9,6 +9,7 @@
     "import:stories": "tsx scripts/import-stories.ts",
     "verify:phase1": "node scripts/verify-phase1.mjs",
     "import:robot-works": "node scripts/import-robot-works.mjs",
+    "import:robot-vote-works": "node scripts/import-robot-vote-works.mjs",
     "import:nandemo-works": "node scripts/import-nandemo-works.mjs",
     "export:robot-comments": "node scripts/export-robot-comments.mjs"
   },
