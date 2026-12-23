@@ -4,6 +4,7 @@ import { redirect } from 'next/navigation';
 import { getAdminUser } from '@/lib/exhibition/adminAuth';
 import { getServiceClient } from '@/lib/exhibition/supabaseServer';
 import { DEPARTMENTS, VOTER_ROLES, VOTE_SLUG, WORKS_PATH, departmentOf, votePhase } from '@/lib/robotVote/config';
+import { fetchActiveVote } from '@/lib/robotVote/active';
 import { maybeSamePerson, normalizeName } from '@/lib/robotVote/nameCheck';
 import { ConfirmSubmit } from '../career-interview/client-parts';
 import { addAward, removeAward, setExcluded, setPublished } from './actions';
@@ -30,7 +31,8 @@ interface AwardRow { id: string; work_id: string; award: number; published: bool
 
 async function load() {
   const db = getServiceClient();
-  const exhibition = await db.from('exhibitions').select('id, status').eq('slug', VOTE_SLUG).single();
+  const active = await fetchActiveVote();
+  const exhibition = await db.from('exhibitions').select('id, status').eq('slug', active?.exhibition.slug ?? VOTE_SLUG).single();
   if (exhibition.error) throw exhibition.error;
   const id = exhibition.data.id;
   const [works, awards] = await Promise.all([
@@ -54,7 +56,7 @@ async function load() {
     ballots.push(...(data as unknown as BallotRow[]));
     if (data.length < PAGE_SIZE) break;
   }
-  return { status: exhibition.data.status as string, works: works.data as WorkRow[], awards: awards.data as AwardRow[], ballots };
+  return { isTest: active?.isTest ?? false, status: exhibition.data.status as string, works: works.data as WorkRow[], awards: awards.data as AwardRow[], ballots };
 }
 
 export default async function RobotVoteAdminPage({ searchParams }: { searchParams: Promise<{ msg?: string }> }) {
@@ -71,7 +73,7 @@ export default async function RobotVoteAdminPage({ searchParams }: { searchParam
       </p>
     );
   }
-  const { status, works, awards, ballots } = data;
+  const { isTest, status, works, awards, ballots } = data;
   const workOf = new Map(works.map((w) => [w.id, w]));
   const label = (w?: WorkRow) => (w ? `${w.title}（${w.author_nickname}）` : '不明な作品');
   const counted = ballots.filter((b) => !b.excluded);
@@ -105,7 +107,7 @@ export default async function RobotVoteAdminPage({ searchParams }: { searchParam
   };
   const sorted = [...ballots].sort((a, b) => Number(checks(b).length > 0) - Number(checks(a).length > 0));
   const published = awards.some((a) => a.published);
-  const phase = { before: '投票開始前', open: '投票受付中', closed: '投票終了' }[votePhase()];
+  const phase = { before: '投票開始前', open: '投票受付中', closed: '投票終了' }[isTest ? 'open' : votePhase()];
 
   return (
     <div className="space-y-8 text-[#1F1810]">
@@ -117,6 +119,11 @@ export default async function RobotVoteAdminPage({ searchParams }: { searchParam
         </p>
         <Link href={WORKS_PATH} target="_blank" className="text-sm underline">作品一覧ページを開く</Link>
       </div>
+      {isTest && (
+        <p className="rounded-lg bg-[var(--cream)] px-4 py-3 text-sm font-bold">
+          いまはテスト作品の投票を表示しています。本番の発表会を公開すると、本番の投票に切り替わります。テストの票は本番に入りません。
+        </p>
+      )}
       {msg && <p role="status" className="rounded-lg bg-[var(--cream)] px-4 py-3 text-sm font-bold">{msg}</p>}
 
       <section>

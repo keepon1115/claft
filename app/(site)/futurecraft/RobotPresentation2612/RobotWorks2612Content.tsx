@@ -7,19 +7,19 @@ import LiteYouTube from '@/components/exhibition/LiteYouTube';
 import ReactionBar from '@/components/exhibition/ReactionBar';
 import OrderSeed from '@/components/robotVote/OrderSeed';
 import PickButton from '@/components/robotVote/PickButton';
+import TestNotice from '@/components/robotVote/TestNotice';
 import VoteBar from '@/components/robotVote/VoteBar';
 import {
-  fetchExhibitionBySlug,
   fetchReactionTally,
   fetchReactionTypes,
   fetchWorks,
 } from '@/lib/exhibition/queries';
 import { getAnonClient } from '@/lib/exhibition/supabaseServer';
 import type { ReactionTally, Work } from '@/lib/exhibition/types';
+import { fetchActiveVote } from '@/lib/robotVote/active';
 import {
   DEPARTMENTS,
   MAX_PER_DEPARTMENT,
-  VOTE_SLUG,
   departmentOf,
   votePhase,
   type VotePhase,
@@ -51,8 +51,9 @@ async function fetchAwards(exhibitionId: string): Promise<Award[]> {
 
 async function load(seed: string) {
   try {
-    const exhibition = await fetchExhibitionBySlug(VOTE_SLUG);
-    if (!exhibition) return { items: [], awards: [] };
+    const active = await fetchActiveVote();
+    if (!active) return { items: [], awards: [], phase: votePhase(), isTest: false };
+    const { exhibition, phase, isTest } = active;
     const [works, reactionTypes, awards] = await Promise.all([
       fetchWorks(exhibition.id),
       fetchReactionTypes(exhibition.id),
@@ -63,10 +64,10 @@ async function load(seed: string) {
     const items = works
       .map((work, i) => ({ work, tally: tallies[i] }))
       .sort((a, b) => order(a.work.id).localeCompare(order(b.work.id)));
-    return { items, awards };
+    return { items, awards, phase, isTest };
   } catch (error) {
     console.error('[robot vote] 作品一覧の取得に失敗', error);
-    return { items: [] as WorkItem[], awards: [] as Award[] };
+    return { items: [] as WorkItem[], awards: [] as Award[], phase: votePhase(), isTest: false };
   }
 }
 
@@ -97,6 +98,19 @@ function PhaseNote({ phase }: { phase: VotePhase }) {
       <p className="rv-howto-note">自分の作品以外に投票してくださいね。</p>
       <p className="rv-howto-period">投票期間：1/1（金）〜1/17（日）</p>
     </div>
+  );
+}
+
+function DepartmentsImage() {
+  const src = '/assets/futurecraft/robot-2612/departments.webp';
+  return (
+    <figure className="rv-departments">
+      <a href={src} target="_blank" rel="noopener">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={src} alt={`5つの部門の紹介。${DEPARTMENTS.map((d) => `${d.mark}${d.name}`).join('、')}`} width={2000} height={1116} />
+      </a>
+      <figcaption>画像を押すと、大きく見られます</figcaption>
+    </figure>
   );
 }
 
@@ -133,7 +147,7 @@ function Awards({ awards, items }: { awards: Award[]; items: WorkItem[] }) {
   );
 }
 
-function WorkCard({ item, phase }: { item: WorkItem; phase: VotePhase }) {
+function WorkCard({ item, phase, isTest }: { item: WorkItem; phase: VotePhase; isTest: boolean }) {
   const { work, tally } = item;
   return (
     <article id={`work-${work.id}`} className="rp-work nd-course-anchor reveal">
@@ -146,6 +160,12 @@ function WorkCard({ item, phase }: { item: WorkItem; phase: VotePhase }) {
           <LiteYouTube url={work.youtube_url} title={work.title} />
         </div>
       )}
+
+      {!work.youtube_url && work.thumbnail_url && (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img className="rv-test-photo" src={work.thumbnail_url} alt="" width={960} height={540} loading="lazy" />
+      )}
+      {isTest && work.author_intro && <p className="rv-test-line">{work.author_intro}</p>}
 
       {phase === 'open' && (
         <PickButton workId={work.id} title={work.title} entry={departmentOf(work.course)} />
@@ -165,8 +185,7 @@ function WorkCard({ item, phase }: { item: WorkItem; phase: VotePhase }) {
 }
 
 export default async function RobotWorks2612Content({ seed }: { seed: string }) {
-  const { items, awards } = await load(seed);
-  const phase = votePhase();
+  const { items, awards, phase, isTest } = await load(seed);
   const live = items.length > 0;
   const sections = DEPARTMENTS.map((d) => ({
     ...d,
@@ -191,7 +210,9 @@ export default async function RobotWorks2612Content({ seed }: { seed: string }) 
 
           {live ? (
             <>
+              {isTest && <TestNotice />}
               {awards.length === 0 && <PhaseNote phase={phase} />}
+              <DepartmentsImage />
               <nav className="nd-chips" aria-label="部門へ移動">
                 {sections.map((s) => (
                   <a key={s.id} href={`#dept-${s.id}`} className="craft-sticker craft-sticker--ghost rv-chip">
@@ -201,7 +222,10 @@ export default async function RobotWorks2612Content({ seed }: { seed: string }) 
               </nav>
             </>
           ) : (
-            <p className="rv-phase">ただいま作品の準備中です。投票は <strong>1/1（金）</strong>からの予定です。楽しみに待っていてね！</p>
+            <>
+              <p className="rv-phase">ただいま作品の準備中です。投票は <strong>1/1（金）</strong>からの予定です。楽しみに待っていてね！</p>
+              <DepartmentsImage />
+            </>
           )}
 
           <div className="nd-cta">
@@ -224,7 +248,7 @@ export default async function RobotWorks2612Content({ seed }: { seed: string }) 
               </div>
               {s.items.length > 0 ? (
                 <div className="rp-works">
-                  {s.items.map((item) => <WorkCard key={item.work.id} item={item} phase={phase} />)}
+                  {s.items.map((item) => <WorkCard key={item.work.id} item={item} phase={phase} isTest={isTest} />)}
                 </div>
               ) : (
                 <p className="nd-tt-note" style={{ textAlign: 'center' }}>この部門のエントリー作品はまだありません。</p>
@@ -238,7 +262,7 @@ export default async function RobotWorks2612Content({ seed }: { seed: string }) 
           <div className="container">
             <div className="rp-course-head"><h2 className="rv-dept-heading">そのほかの作品</h2></div>
             <div className="rp-works">
-              {others.map((item) => <WorkCard key={item.work.id} item={item} phase={phase} />)}
+              {others.map((item) => <WorkCard key={item.work.id} item={item} phase={phase} isTest={isTest} />)}
             </div>
           </div>
         </section>

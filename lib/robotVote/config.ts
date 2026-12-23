@@ -1,5 +1,7 @@
 /** ロボット発表会 2026年12月の投票設定（画面・API・管理画面で共用。秘密は置かない） */
 export const VOTE_SLUG = 'robot-2026-12';
+/** 動作確認用（scripts/seed-robot-vote-test.mjs）。出す条件は active.ts */
+export const TEST_SLUG = 'robot-2026-12-test';
 export const WORKS_PATH = '/futurecraft/RobotPresentation2612';
 export const VOTE_PATH = `${WORKS_PATH}/vote`;
 
@@ -56,5 +58,6 @@ export interface VoteWork {
   id: string;
   title: string;
   youtubeUrl: string | null;
+  thumbnailUrl: string | null;
   entry: DepartmentId | null;
 }

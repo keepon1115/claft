@@ -1,8 +1,10 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import VoteForm from '@/components/robotVote/VoteForm';
-import { fetchExhibitionBySlug, fetchWorks } from '@/lib/exhibition/queries';
-import { VOTE_SLUG, WORKS_PATH, departmentOf, votePhase, type VoteWork } from '@/lib/robotVote/config';
+import TestNotice from '@/components/robotVote/TestNotice';
+import { fetchWorks } from '@/lib/exhibition/queries';
+import { fetchActiveVote, type ActiveVote } from '@/lib/robotVote/active';
+import { WORKS_PATH, departmentOf, votePhase, type VoteWork } from '@/lib/robotVote/config';
 
 export const dynamic = 'force-dynamic';
 
@@ -12,23 +14,23 @@ export const metadata: Metadata = {
 };
 
 export default async function Page() {
-  const phase = votePhase();
   let works: VoteWork[] | null = null;
-  if (phase === 'open') {
-    try {
-      const exhibition = await fetchExhibitionBySlug(VOTE_SLUG);
-      if (exhibition?.status === 'open') {
-        works = (await fetchWorks(exhibition.id)).map((w) => ({
-          id: w.id,
-          title: w.title,
-          youtubeUrl: w.youtube_url,
-          entry: departmentOf(w.course),
-        }));
-      }
-    } catch (error) {
-      console.error('[robot vote] 投票ページの作品取得に失敗', error);
+  let active: ActiveVote | null = null;
+  try {
+    active = await fetchActiveVote();
+    if (active?.phase === 'open' && active.exhibition.status === 'open') {
+      works = (await fetchWorks(active.exhibition.id)).map((w) => ({
+        id: w.id,
+        title: w.title,
+        youtubeUrl: w.youtube_url,
+        thumbnailUrl: w.thumbnail_url,
+        entry: departmentOf(w.course),
+      }));
     }
+  } catch (error) {
+    console.error('[robot vote] 投票ページの作品取得に失敗', error);
   }
+  const phase = active?.phase ?? votePhase();
 
   return (
     <main className="nd-page">
@@ -37,8 +39,9 @@ export default async function Page() {
           <p className="nd-hero-eyebrow">
             <span className="craft-label">VOTE ・ 投票</span>
           </p>
+          {active?.isTest && <TestNotice />}
           {works ? (
-            <VoteForm works={works} />
+            <VoteForm works={works} isTest={!!active?.isTest} />
           ) : (
             <>
               <h1 className="nd-hero-title craft-misprint">投票ページ</h1>

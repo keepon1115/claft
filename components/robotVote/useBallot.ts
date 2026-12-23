@@ -74,6 +74,16 @@ export function countIn(ballot: Ballot, department: DepartmentId): number {
   return Object.values(ballot.picks).filter((d) => d.includes(department)).length;
 }
 
+/** ページにない作品（テスト用など）の選択を捨てる。残すと、見えない作品が部門の2枠を使ってしまう */
+export function keepOnly(workIds: string[]) {
+  const ballot = getSnapshot();
+  const keep = <T,>(o: Record<string, T>) => Object.fromEntries(Object.entries(o).filter(([id]) => workIds.includes(id)));
+  const picks = keep(ballot.picks);
+  const comments = keep(ballot.comments);
+  if (Object.keys(picks).length === Object.keys(ballot.picks).length && Object.keys(comments).length === Object.keys(ballot.comments).length) return;
+  save({ ...ballot, picks, comments });
+}
+
 /** keepEmpty: 投票ページでは、部門を選び直す途中で作品が一覧から消えないようにする */
 export function toggleDepartment(workId: string, department: DepartmentId, keepEmpty = false) {
   const ballot = getSnapshot();

@@ -3,7 +3,8 @@ import { z } from 'zod';
 import { getServiceClient } from '@/lib/exhibition/supabaseServer';
 import { moderateComment } from '@/lib/exhibition/moderation';
 import { getOrCreateVisitorId, hashVisitorId, setVisitorCookie } from '@/lib/exhibition/visitor';
-import { COMMENT_MAX, MAX_PER_DEPARTMENT, NAME_MAX, VOTE_SLUG, votePhase } from '@/lib/robotVote/config';
+import { COMMENT_MAX, MAX_PER_DEPARTMENT, NAME_MAX } from '@/lib/robotVote/config';
+import { fetchActiveVote } from '@/lib/robotVote/active';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
@@ -38,7 +39,14 @@ function fail(error: string, status: number) {
 
 /** 投票。1人分の票とコメントをまとめて保存する（途中で失敗したら何も残らない） */
 export async function POST(req: NextRequest) {
-  if (votePhase() !== 'open') return fail('closed', 403);
+  let active;
+  try {
+    active = await fetchActiveVote();
+  } catch (error) {
+    console.error('[robot vote] 発表会の取得に失敗', error);
+    return fail('write_failed', 500);
+  }
+  if (active?.phase !== 'open') return fail('closed', 403);
 
   const parsed = schema.safeParse(await req.json().catch(() => null));
   if (!parsed.success) return fail('invalid_input', 400);
@@ -48,7 +56,7 @@ export async function POST(req: NextRequest) {
   const db = getServiceClient();
   const { data, error } = await db.rpc('cast_robot_vote', {
     p_ballot_id: ballotId,
-    p_slug: VOTE_SLUG,
+    p_slug: active.exhibition.slug,
     p_name: name,
     p_role: role,
     p_fingerprint: hashVisitorId(visitor.id),

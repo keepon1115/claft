@@ -11,8 +11,8 @@ import { DEPARTMENTS } from "@/lib/robotVote/config";
    - 年3回開催（4月・8月・12月）／2026年12月のテーマ「自分だけのロボットを作ろう！」（投票で5部門を表彰）
 ============================================================ */
 
-// メインビジュアルは public/assets/futurecraft/robot-presentation-hero.jpg に配置してください（1600×900 / 16:9 推奨）
-const HERO_IMG = "/assets/futurecraft/robot-presentation-hero.png";
+// メインビジュアル（2026年12月のチラシ）。テーマが変わったら差し替える
+const HERO_IMG = "/assets/futurecraft/robot-2612/hero.webp";
 
 // 部門カードの色（部門の内容は lib/robotVote/config.ts）
 const departmentColors = ["var(--pink-rgb)", "var(--brand-rgb)", "224 158 22", "var(--violet-rgb)", "var(--green-rgb)"];
@@ -93,9 +93,9 @@ export default function RobotPresentationContent() {
             <span className="craft-tape craft-tape--cream" aria-hidden="true" />
             <img
               src={HERO_IMG}
-              alt="ロボット発表会のメインビジュアル"
-              width={640}
-              height={360}
+              alt="発表会2026冬「自分だけのロボットを作ろう！」テーマは自由。参加者プレゼントはカラー手袋と参加賞状"
+              width={475}
+              height={382}
             />
           </div>
 

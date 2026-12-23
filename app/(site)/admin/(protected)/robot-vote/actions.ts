@@ -5,6 +5,7 @@ import { redirect } from 'next/navigation';
 import { z } from 'zod';
 import { getAdminUser } from '@/lib/exhibition/adminAuth';
 import { getServiceClient } from '@/lib/exhibition/supabaseServer';
+import { fetchActiveVote } from '@/lib/robotVote/active';
 import { VOTE_SLUG, WORKS_PATH } from '@/lib/robotVote/config';
 
 const PAGE = '/admin/robot-vote';
@@ -21,7 +22,8 @@ function done(error: { message: string } | null, ok: string): never {
 }
 
 async function exhibitionId(): Promise<string> {
-  const { data, error } = await getServiceClient().from('exhibitions').select('id').eq('slug', VOTE_SLUG).single();
+  const slug = (await fetchActiveVote())?.exhibition.slug ?? VOTE_SLUG;
+  const { data, error } = await getServiceClient().from('exhibitions').select('id').eq('slug', slug).single();
   if (error) throw error;
   return data.id;
 }

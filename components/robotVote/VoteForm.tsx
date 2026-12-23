@@ -15,7 +15,7 @@ import {
   type VoteWork,
 } from '@/lib/robotVote/config';
 import DepartmentButtons from './DepartmentButtons';
-import { removeWork, resetBallot, setComment, useBallot } from './useBallot';
+import { keepOnly, removeWork, resetBallot, setComment, useBallot } from './useBallot';
 
 type Step = 'edit' | 'confirm' | 'done';
 
@@ -29,7 +29,7 @@ const ERROR_DEFAULT = '送信できませんでした。書いた内容は残っ
 const noop = () => () => {};
 
 /** 投票ページ本体：部門の変更・コメント・名前 → 確認 → 完了 */
-export default function VoteForm({ works }: { works: VoteWork[] }) {
+export default function VoteForm({ works, isTest }: { works: VoteWork[]; isTest: boolean }) {
   const ballot = useBallot();
   const hydrated = useSyncExternalStore(noop, () => true, () => false);
   const [step, setStep] = useState<Step>('edit');
@@ -39,6 +39,10 @@ export default function VoteForm({ works }: { works: VoteWork[] }) {
   const [error, setError] = useState<string | null>(null);
   const headingRef = useRef<HTMLHeadingElement>(null);
   const firstRender = useRef(true);
+
+  useEffect(() => {
+    if (works.length > 0) keepOnly(works.map((w) => w.id));
+  }, [works]);
 
   // 画面が切り替わったら、いちばん上から読めるようにする
   useEffect(() => {
@@ -101,9 +105,11 @@ export default function VoteForm({ works }: { works: VoteWork[] }) {
       <>
         <h1 ref={headingRef} tabIndex={-1} className="nd-hero-title craft-misprint rv-heading">投票できました！</h1>
         <p className="rv-phase">
-          ありがとうございます。コメントは、作品を作った人に届けます。
-          <br />
-          結果発表は <strong>1/22（金）</strong>の予定です。
+          {isTest ? (
+            <>テストの投票、大成功です！ センサーズの5人が、うらでハイタッチしています。<br />この票は、本番の結果には入りません。</>
+          ) : (
+            <>ありがとうございます。コメントは、作品を作った人に届けます。<br />結果発表は <strong>1/22（金）</strong>の予定です。</>
+          )}
         </p>
         <p className="rv-help">家族のほかの人も投票するときは、作品一覧からもう一度選んでください。</p>
         <div className="nd-cta">
@@ -177,13 +183,14 @@ export default function VoteForm({ works }: { works: VoteWork[] }) {
       >
         {picked.map((w) => {
           const videoId = w.youtubeUrl ? extractYouTubeId(w.youtubeUrl) : null;
+          const thumb = videoId ? `https://i.ytimg.com/vi/${videoId}/mqdefault.jpg` : w.thumbnailUrl;
           const commentId = `rv-comment-${w.id}`;
           return (
             <section key={w.id} className="rv-item craft-paper">
               <div className="rv-item-head">
-                {videoId && (
+                {thumb && (
                   // eslint-disable-next-line @next/next/no-img-element
-                  <img src={`https://i.ytimg.com/vi/${videoId}/mqdefault.jpg`} alt="" width={96} height={54} />
+                  <img src={thumb} alt="" width={96} height={54} />
                 )}
                 <h2>{w.title}</h2>
               </div>
