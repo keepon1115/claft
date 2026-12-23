@@ -1,7 +1,7 @@
 'use client';
 
 import { useSyncExternalStore } from 'react';
-import { MAX_PER_DEPARTMENT, VOTE_SLUG, type DepartmentId } from '@/lib/robotVote/config';
+import { MAX_PER_DEPARTMENT, VOTE_SLUG, type DepartmentId, type VotableWork } from '@/lib/robotVote/config';
 
 /**
  * 選んだ作品と書きかけのコメント。この端末（localStorage）に残し、ページを閉じても続きから再開できる。
@@ -10,11 +10,12 @@ import { MAX_PER_DEPARTMENT, VOTE_SLUG, type DepartmentId } from '@/lib/robotVot
 export interface Ballot {
   /** 送信のたびに変わる番号。通信の再送で二重に入るのを防ぐ */
   id: string;
-  picks: Record<string, DepartmentId[]>;
+  /** 作品 → その作品が振り分けられた部門（1部門2作品までを数えるため） */
+  picks: Record<string, DepartmentId>;
   comments: Record<string, string>;
 }
 
-const KEY = `robot-vote:${VOTE_SLUG}`;
+const KEY = `robot-vote2:${VOTE_SLUG}`;
 const EMPTY: Ballot = { id: '', picks: {}, comments: {} };
 const listeners = new Set<() => void>();
 let current: Ballot | null = null;
@@ -71,28 +72,33 @@ export function useBallot(): Ballot {
 }
 
 export function countIn(ballot: Ballot, department: DepartmentId): number {
-  return Object.values(ballot.picks).filter((d) => d.includes(department)).length;
+  return Object.values(ballot.picks).filter((d) => d === department).length;
 }
 
-/** ページにない作品（テスト用など）の選択を捨てる。残すと、見えない作品が部門の2枠を使ってしまう */
-export function keepOnly(workIds: string[]) {
+/**
+ * 選択をいまの作品一覧に合わせる。ページにない作品（テスト用など）は捨て、部門の振り分けが変わっていたら直す。
+ * 残すと、見えない作品が部門の2枠を使ってしまう。
+ */
+export function syncWorks(works: VotableWork[]) {
   const ballot = getSnapshot();
-  const keep = <T,>(o: Record<string, T>) => Object.fromEntries(Object.entries(o).filter(([id]) => workIds.includes(id)));
-  const picks = keep(ballot.picks);
-  const comments = keep(ballot.comments);
-  if (Object.keys(picks).length === Object.keys(ballot.picks).length && Object.keys(comments).length === Object.keys(ballot.comments).length) return;
-  save({ ...ballot, picks, comments });
+  const next: Ballot = { ...ballot, picks: {}, comments: {} };
+  for (const { id, entry } of works) {
+    if (id in ballot.comments) next.comments[id] = ballot.comments[id];
+    if (id in ballot.picks && entry && countIn(next, entry) < MAX_PER_DEPARTMENT) next.picks[id] = entry;
+  }
+  const same = <T,>(a: Record<string, T>, b: Record<string, T>) =>
+    Object.keys(a).length === Object.keys(b).length && Object.keys(a).every((k) => a[k] === b[k]);
+  if (same(next.picks, ballot.picks) && same(next.comments, ballot.comments)) return;
+  save(next);
 }
 
-/** keepEmpty: 投票ページでは、部門を選び直す途中で作品が一覧から消えないようにする */
-export function toggleDepartment(workId: string, department: DepartmentId, keepEmpty = false) {
+/** 選ぶ・選ぶのをやめる。書きかけのコメントは残す（選び直したときに続きから書ける） */
+export function togglePick(workId: string, entry: DepartmentId) {
   const ballot = getSnapshot();
-  const mine = ballot.picks[workId] ?? [];
-  const has = mine.includes(department);
-  if (!has && countIn(ballot, department) >= MAX_PER_DEPARTMENT) return;
-  const next = has ? mine.filter((d) => d !== department) : [...mine, department].sort();
-  const picks = { ...ballot.picks, [workId]: next };
-  if (next.length === 0 && !keepEmpty) delete picks[workId];
+  const picks = { ...ballot.picks };
+  if (workId in picks) delete picks[workId];
+  else if (countIn(ballot, entry) < MAX_PER_DEPARTMENT) picks[workId] = entry;
+  else return;
   save({ ...ballot, picks });
 }
 

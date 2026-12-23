@@ -2,8 +2,9 @@ import { after, NextRequest, NextResponse } from 'next/server';
 import { z } from 'zod';
 import { getServiceClient } from '@/lib/exhibition/supabaseServer';
 import { moderateComment } from '@/lib/exhibition/moderation';
+import { fetchWorks } from '@/lib/exhibition/queries';
 import { getOrCreateVisitorId, hashVisitorId, setVisitorCookie } from '@/lib/exhibition/visitor';
-import { COMMENT_MAX, MAX_PER_DEPARTMENT, NAME_MAX } from '@/lib/robotVote/config';
+import { COMMENT_MAX, MAX_PER_DEPARTMENT, NAME_MAX, departmentOf } from '@/lib/robotVote/config';
 import { fetchActiveVote } from '@/lib/robotVote/active';
 
 export const runtime = 'nodejs';
@@ -13,25 +14,17 @@ const schema = z
   .object({
     ballotId: z.uuid(),
     name: z.string().trim().min(1).max(NAME_MAX),
-    role: z.enum(['student', 'parent', 'staff']),
     items: z
       .array(
         z.object({
           workId: z.uuid(),
-          departments: z.array(z.number().int().min(1).max(5)).min(1).max(5),
           comment: z.string().trim().min(1).max(COMMENT_MAX),
         }),
       )
       .min(1)
       .max(5 * MAX_PER_DEPARTMENT),
   })
-  .refine(({ items }) => {
-    if (new Set(items.map((i) => i.workId)).size !== items.length) return false;
-    if (items.some((i) => new Set(i.departments).size !== i.departments.length)) return false;
-    return [1, 2, 3, 4, 5].every(
-      (d) => items.filter((i) => i.departments.includes(d)).length <= MAX_PER_DEPARTMENT,
-    );
-  });
+  .refine(({ items }) => new Set(items.map((i) => i.workId)).size === items.length);
 
 function fail(error: string, status: number) {
   return NextResponse.json({ ok: false, error }, { status });
@@ -50,7 +43,21 @@ export async function POST(req: NextRequest) {
 
   const parsed = schema.safeParse(await req.json().catch(() => null));
   if (!parsed.success) return fail('invalid_input', 400);
-  const { ballotId, name, role, items } = parsed.data;
+  const { ballotId, name, items } = parsed.data;
+
+  // 部門は、教室長が作品に振り分けたものを使う（画面からは受け取らない）
+  let entryOf;
+  try {
+    entryOf = new Map((await fetchWorks(active.exhibition.id)).map((w) => [w.id, departmentOf(w.course)]));
+  } catch (error) {
+    console.error('[robot vote] 作品の取得に失敗', error);
+    return fail('write_failed', 500);
+  }
+  const votes = items.map((i) => ({ ...i, department: entryOf.get(i.workId) ?? null }));
+  if (votes.some((v) => v.department === null)) return fail('work_not_found', 409);
+  if (votes.some((v) => votes.filter((o) => o.department === v.department).length > MAX_PER_DEPARTMENT)) {
+    return fail('invalid_input', 400);
+  }
 
   const visitor = getOrCreateVisitorId(req);
   const db = getServiceClient();
@@ -58,9 +65,9 @@ export async function POST(req: NextRequest) {
     p_ballot_id: ballotId,
     p_slug: active.exhibition.slug,
     p_name: name,
-    p_role: role,
+    p_role: 'student', // 立場は聞かなくなった。DBの列が必須なので固定値を入れるだけで、どこにも表示しない
     p_fingerprint: hashVisitorId(visitor.id),
-    p_items: items.map((i) => ({ work_id: i.workId, departments: i.departments, comment: i.comment })),
+    p_items: votes.map((v) => ({ work_id: v.workId, departments: [v.department], comment: v.comment })),
   });
   if (error) {
     if (error.message.includes('vote_closed')) return fail('closed', 403);

@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { redirect } from 'next/navigation';
 import { getAdminUser } from '@/lib/exhibition/adminAuth';
 import { getServiceClient } from '@/lib/exhibition/supabaseServer';
-import { DEPARTMENTS, VOTER_ROLES, VOTE_SLUG, WORKS_PATH, departmentOf, votePhase } from '@/lib/robotVote/config';
+import { DEPARTMENTS, VOTE_SLUG, WORKS_PATH, departmentOf, votePhase } from '@/lib/robotVote/config';
 import { fetchActiveVote } from '@/lib/robotVote/active';
 import { maybeSamePerson, normalizeName } from '@/lib/robotVote/nameCheck';
 import { ConfirmSubmit } from '../career-interview/client-parts';
@@ -21,7 +21,6 @@ interface WorkRow { id: string; title: string; author_nickname: string; course: 
 interface BallotRow {
   id: string;
   voter_name: string;
-  voter_role: string;
   viewer_fingerprint: string;
   excluded: boolean;
   created_at: string;
@@ -47,7 +46,7 @@ async function load() {
   for (let from = 0; ; from += PAGE_SIZE) {
     const { data, error } = await db
       .from('robot_vote_ballots')
-      .select('id, voter_name, voter_role, viewer_fingerprint, excluded, created_at, robot_votes(work_id, department, comments(body))')
+      .select('id, voter_name, viewer_fingerprint, excluded, created_at, robot_votes(work_id, department, comments(body))')
       .eq('exhibition_id', id)
       .order('created_at', { ascending: false })
       .order('id')
@@ -213,7 +212,7 @@ export default async function RobotVoteAdminPage({ searchParams }: { searchParam
               <details key={b.id} className={`${card} ${b.excluded ? 'opacity-60' : ''}`}>
                 <summary className="cursor-pointer text-sm">
                   <span className="font-bold">{b.voter_name}</span>
-                  （{VOTER_ROLES.find((r) => r.id === b.voter_role)?.label}）
+                  {' '}
                   {new Date(b.created_at).toLocaleString('ja-JP', { timeZone: 'Asia/Tokyo' })}
                   {b.excluded && <span className="ml-2 font-bold">集計から外しています</span>}
                   {flags.length > 0 && <span className="ml-2 font-bold text-[#B43A1D]">要確認：{flags.join('／')}</span>}

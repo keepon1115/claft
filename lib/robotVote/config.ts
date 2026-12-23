@@ -13,7 +13,7 @@ export const NAME_MAX = 40;
 
 export type DepartmentId = 1 | 2 | 3 | 4 | 5;
 
-/** 文章は申込フォームの部門紹介のまま */
+/** 文章は申込フォームの部門紹介のまま。catch は「No.1！」のあとで改行して見せる */
 export const DEPARTMENTS: {
   id: DepartmentId;
   mark: string;
@@ -21,19 +21,12 @@ export const DEPARTMENTS: {
   point: string;
   catch: string;
 }[] = [
-  { id: 1, mark: '①', name: 'ビジュアルデザイン部門', point: '色、見た目、シルエット、パーツの使い方', catch: '見た目のインパクトNo.1！だれもが二度見するかっこいい・かわいいロボット！' },
-  { id: 2, mark: '②', name: 'テクニカルモーション部門', point: '複雑な動き、ギアやリンク機構、プログラミング', catch: '動きの工夫No.1！プログラミングと仕組みで神がかった動きを作ろう！' },
-  { id: 3, mark: '③', name: 'クロスアイデア部門', point: '「ロボット×〇〇」の異色な組み合わせ、意外な課題解決', catch: '合体アイデアNo.1！料理、スポーツ…ロボットと意外なものをかけ合わせよう！' },
-  { id: 4, mark: '④', name: 'マイワールド部門', point: '自分だけのこだわり、世界観、好きなもの、唯一無二のストーリー', catch: '個性の爆発No.1！『これが僕・私の好き！』を全力でぶつけるロボット！' },
-  { id: 5, mark: '⑤', name: 'カスタムエボリューション部門', point: 'カリキュラムのロボットへの機能追加、劇的なビフォーアフター', catch: '大改造No.1！授業で作ったロボットを君の手で別次元の作品へ進化させよう！' },
+  { id: 1, mark: '①', name: 'ビジュアルデザイン部門', point: '色、見た目、シルエット、パーツの使い方', catch: '見た目のインパクトNo.1！\nだれもが二度見するかっこいい・かわいいロボット！' },
+  { id: 2, mark: '②', name: 'テクニカルモーション部門', point: '複雑な動き、ギアやリンク機構、プログラミング', catch: '動きの工夫No.1！\nプログラミングと仕組みで神がかった動きを作ろう！' },
+  { id: 3, mark: '③', name: 'クロスアイデア部門', point: '「ロボット×〇〇」の異色な組み合わせ、意外な課題解決', catch: '合体アイデアNo.1！\n料理、スポーツ…ロボットと意外なものをかけ合わせよう！' },
+  { id: 4, mark: '④', name: 'マイワールド部門', point: '自分だけのこだわり、世界観、好きなもの、唯一無二のストーリー', catch: '個性の爆発No.1！\n『これが僕・私の好き！』を全力でぶつけるロボット！' },
+  { id: 5, mark: '⑤', name: 'カスタムエボリューション部門', point: 'カリキュラムのロボットへの機能追加、劇的なビフォーアフター', catch: '大改造No.1！\n授業で作ったロボットを君の手で別次元の作品へ進化させよう！' },
 ];
-
-export const VOTER_ROLES = [
-  { id: 'student', label: '生徒' },
-  { id: 'parent', label: '保護者' },
-  { id: 'staff', label: 'スタッフ' },
-] as const;
-export type VoterRole = (typeof VOTER_ROLES)[number]['id'];
 
 /** works.course に保存した「①ビジュアルデザイン部門」から部門を引く */
 export function departmentOf(course: string | null): DepartmentId | null {
@@ -53,11 +46,15 @@ function currentTime(): number {
   return fake ? Date.parse(fake) : Date.now();
 }
 
-/** 画面に渡す作品情報。作者名は渡さない（ページに出さない決まり） */
-export interface VoteWork {
+/** 投票の対象を数えるのに必要な最小限。部門は教室長が振り分けたもの（投票する人は選ばない） */
+export interface VotableWork {
   id: string;
+  entry: DepartmentId | null;
+}
+
+/** 画面に渡す作品情報。作者名は渡さない（ページに出さない決まり） */
+export interface VoteWork extends VotableWork {
   title: string;
   youtubeUrl: string | null;
   thumbnailUrl: string | null;
-  entry: DepartmentId | null;
 }

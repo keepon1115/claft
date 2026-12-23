@@ -1,11 +1,9 @@
 'use client';
 
-import { useState } from 'react';
-import { DEPARTMENTS, type DepartmentId } from '@/lib/robotVote/config';
-import DepartmentButtons from './DepartmentButtons';
-import { useBallot } from './useBallot';
+import { MAX_PER_DEPARTMENT, type DepartmentId } from '@/lib/robotVote/config';
+import { countIn, togglePick, useBallot } from './useBallot';
 
-/** 作品ごとの「投票する作品に選ぶ」ボタン。押すと部門を選べる */
+/** 作品ごとの「投票する作品に選ぶ」ボタン。もう一度押すと取り消せる */
 export default function PickButton({
   workId,
   title,
@@ -13,34 +11,26 @@ export default function PickButton({
 }: {
   workId: string;
   title: string;
-  entry: DepartmentId | null;
+  entry: DepartmentId;
 }) {
   const ballot = useBallot();
-  const [open, setOpen] = useState(false);
-  const mine = ballot.picks[workId] ?? [];
-  const marks = DEPARTMENTS.filter((d) => mine.includes(d.id)).map((d) => d.mark).join('');
-  const panelId = `rv-panel-${workId}`;
+  const selected = workId in ballot.picks;
+  const full = !selected && countIn(ballot, entry) >= MAX_PER_DEPARTMENT;
 
   return (
     <div className="rv-pick">
       <button
         type="button"
-        className={`craft-sticker rv-pick-button ${mine.length > 0 ? 'craft-sticker--cream' : ''}`}
-        aria-expanded={open}
-        aria-controls={panelId}
-        onClick={() => setOpen((o) => !o)}
+        className={`craft-sticker rv-pick-button ${selected ? 'craft-sticker--cream' : ''}`}
+        aria-label={`「${title}」を投票する作品に選ぶ`}
+        aria-pressed={selected}
+        disabled={full}
+        onClick={() => togglePick(workId, entry)}
       >
-        {mine.length > 0 ? `✓ ${marks}で選択中（変える）` : '投票する作品に選ぶ'}
+        {selected ? '✓ 選択中' : '投票する作品に選ぶ'}
       </button>
-      {open && (
-        <div id={panelId} className="rv-panel">
-          <p className="rv-panel-title">どの部門で投票する？</p>
-          <DepartmentButtons workId={workId} title={title} entry={entry} />
-          <button type="button" className="rv-close" onClick={() => setOpen(false)}>
-            {mine.length > 0 ? 'これでOK' : 'とじる'}
-          </button>
-        </div>
-      )}
+      {selected && <p className="rv-pick-note">もう一度押すと、取り消せます。</p>}
+      {full && <p className="rv-pick-note">この部門は、もう{MAX_PER_DEPARTMENT}作品選んでいます。変えるときは、どちらかを取り消してください。</p>}
     </div>
   );
 }

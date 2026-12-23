@@ -267,7 +267,7 @@ export default function RobotPresentationContent() {
                 <div>
                   <h3 className="nd-num-title">{d.name}</h3>
                   <p className="nd-num-body">
-                    {d.catch}
+                    {d.catch.replace('\n', '')}
                     <br />
                     審査ポイント：{d.point}
                   </p>

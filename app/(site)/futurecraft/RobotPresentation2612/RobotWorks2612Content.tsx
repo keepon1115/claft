@@ -5,6 +5,7 @@ import { ArrowRightDoodle, Underline } from '@/components/craft/HandDrawn';
 import CommentSection from '@/components/exhibition/CommentSection';
 import LiteYouTube from '@/components/exhibition/LiteYouTube';
 import ReactionBar from '@/components/exhibition/ReactionBar';
+import BackToTop from '@/components/robotVote/BackToTop';
 import OrderSeed from '@/components/robotVote/OrderSeed';
 import PickButton from '@/components/robotVote/PickButton';
 import TestNotice from '@/components/robotVote/TestNotice';
@@ -91,8 +92,7 @@ function PhaseNote({ phase }: { phase: VotePhase }) {
     <div className="rv-howto craft-paper craft-paper--warm">
       <h2 className="rv-howto-title">投票のしかた</h2>
       <ol className="rv-howto-list">
-        <li>動画を見て、気に入った作品の「投票する作品に選ぶ」を押す</li>
-        <li>部門を選ぶ（1部門{MAX_PER_DEPARTMENT}作品まで。全部の部門を選ばなくてもOK）</li>
+        <li>動画を見て、気に入った作品の「投票する作品に選ぶ」を押す（1部門{MAX_PER_DEPARTMENT}作品まで。全部の部門で選ばなくてもOK）</li>
         <li>「投票に進む」から、コメントと名前を書いて投票する</li>
       </ol>
       <p className="rv-howto-note">自分の作品以外に投票してくださいね。</p>
@@ -149,6 +149,7 @@ function Awards({ awards, items }: { awards: Award[]; items: WorkItem[] }) {
 
 function WorkCard({ item, phase, isTest }: { item: WorkItem; phase: VotePhase; isTest: boolean }) {
   const { work, tally } = item;
+  const entry = departmentOf(work.course);
   return (
     <article id={`work-${work.id}`} className="rp-work nd-course-anchor reveal">
       <div className="nd-exhibit-head">
@@ -167,9 +168,7 @@ function WorkCard({ item, phase, isTest }: { item: WorkItem; phase: VotePhase; i
       )}
       {isTest && work.author_intro && <p className="rv-test-line">{work.author_intro}</p>}
 
-      {phase === 'open' && (
-        <PickButton workId={work.id} title={work.title} entry={departmentOf(work.course)} />
-      )}
+      {phase === 'open' && entry && <PickButton workId={work.id} title={work.title} entry={entry} />}
 
       <div className="rv-cheer">
         {phase === 'open' && (
@@ -213,10 +212,11 @@ export default async function RobotWorks2612Content({ seed }: { seed: string }) 
               {isTest && <TestNotice />}
               {awards.length === 0 && <PhaseNote phase={phase} />}
               <DepartmentsImage />
-              <nav className="nd-chips" aria-label="部門へ移動">
+              <nav className="rv-index" aria-label="部門へ移動">
                 {sections.map((s) => (
-                  <a key={s.id} href={`#dept-${s.id}`} className="craft-sticker craft-sticker--ghost rv-chip">
-                    {s.mark}{s.name}（{s.items.length}）
+                  <a key={s.id} href={`#dept-${s.id}`}>
+                    <span>{s.mark}{s.name}（{s.items.length}）</span>
+                    <span className="rv-index-go">作品へ</span>
                   </a>
                 ))}
               </nav>
@@ -279,7 +279,12 @@ export default async function RobotWorks2612Content({ seed }: { seed: string }) 
         </div>
       </section>
 
-      {phase === 'open' && <VoteBar workIds={items.map((i) => i.work.id)} />}
+      {live && (
+        <div className="rv-dock">
+          <BackToTop />
+          {phase === 'open' && <VoteBar works={items.map((i) => ({ id: i.work.id, entry: departmentOf(i.work.course) }))} />}
+        </div>
+      )}
     </main>
   );
 }

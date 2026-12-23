@@ -2,46 +2,45 @@
 
 import Link from 'next/link';
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
-import { QUICK_CHIPS, withStarter } from '@/components/exhibition/CommentSection';
 import { extractYouTubeId } from '@/lib/exhibition/youtube';
 import {
   COMMENT_MAX,
   DEPARTMENTS,
-  MAX_PER_DEPARTMENT,
   NAME_MAX,
-  VOTER_ROLES,
   WORKS_PATH,
-  type VoterRole,
   type VoteWork,
 } from '@/lib/robotVote/config';
-import DepartmentButtons from './DepartmentButtons';
-import { keepOnly, removeWork, resetBallot, setComment, useBallot } from './useBallot';
+import { removeWork, resetBallot, setComment, syncWorks, useBallot } from './useBallot';
 
 type Step = 'edit' | 'confirm' | 'done';
 
 const ERRORS: Record<string, string> = {
   closed: '投票の受付時間が終わりました。',
   work_not_found: '選んだ作品の中に、いまは投票できない作品があります。作品一覧から選び直してください。',
-  invalid_input: '入力内容を確認できませんでした。部門・コメント・名前をもう一度見てください。',
+  invalid_input: '入力内容を確認できませんでした。コメントと名前をもう一度見てください。',
 };
 const ERROR_DEFAULT = '送信できませんでした。書いた内容は残っています。少し時間をおいて、もう一度押してください。';
 
+const departmentLabel = (entry: VoteWork['entry']) => {
+  const d = DEPARTMENTS.find((x) => x.id === entry);
+  return d ? `${d.mark}${d.name}` : '';
+};
+
 const noop = () => () => {};
 
-/** 投票ページ本体：部門の変更・コメント・名前 → 確認 → 完了 */
+/** 投票ページ本体：選んだ作品・コメント・名前 → 確認 → 完了 */
 export default function VoteForm({ works, isTest }: { works: VoteWork[]; isTest: boolean }) {
   const ballot = useBallot();
   const hydrated = useSyncExternalStore(noop, () => true, () => false);
   const [step, setStep] = useState<Step>('edit');
   const [name, setName] = useState('');
-  const [role, setRole] = useState<VoterRole | ''>('');
   const [sending, setSending] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const headingRef = useRef<HTMLHeadingElement>(null);
   const firstRender = useRef(true);
 
   useEffect(() => {
-    if (works.length > 0) keepOnly(works.map((w) => w.id));
+    if (works.length > 0) syncWorks(works);
   }, [works]);
 
   // 画面が切り替わったら、いちばん上から読めるようにする
@@ -59,11 +58,9 @@ export default function VoteForm({ works, isTest }: { works: VoteWork[]; isTest:
 
   const missing: string[] = [];
   for (const w of picked) {
-    if (ballot.picks[w.id].length === 0) missing.push(`「${w.title}」の部門`);
     if (!commentOf(w.id).trim()) missing.push(`「${w.title}」へのコメント`);
   }
   if (!name.trim()) missing.push('あなたの名前');
-  if (!role) missing.push('生徒・保護者・スタッフの選択');
 
   async function submit() {
     if (sending || missing.length > 0) return;
@@ -76,10 +73,8 @@ export default function VoteForm({ works, isTest }: { works: VoteWork[]; isTest:
         body: JSON.stringify({
           ballotId: ballot.id,
           name: name.trim(),
-          role,
           items: picked.map((w) => ({
             workId: w.id,
-            departments: ballot.picks[w.id],
             comment: commentOf(w.id).trim(),
           })),
         }),
@@ -91,7 +86,6 @@ export default function VoteForm({ works, isTest }: { works: VoteWork[]; isTest:
       }
       resetBallot();
       setName('');
-      setRole('');
       setStep('done');
     } catch {
       setError(ERROR_DEFAULT);
@@ -141,19 +135,13 @@ export default function VoteForm({ works, isTest }: { works: VoteWork[]; isTest:
         <ul className="rv-confirm">
           {picked.map((w) => (
             <li key={w.id} className="craft-paper">
+              <p className="rv-item-dept">{departmentLabel(w.entry)}</p>
               <p className="rv-confirm-title">{w.title}</p>
-              <p className="rv-confirm-depts">
-                {DEPARTMENTS.filter((d) => ballot.picks[w.id].includes(d.id)).map((d) => (
-                  <span key={d.id}>{d.mark}{d.name}</span>
-                ))}
-              </p>
               <p className="rv-confirm-comment">{commentOf(w.id)}</p>
             </li>
           ))}
         </ul>
-        <p className="rv-confirm-name">
-          {name.trim()}（{VOTER_ROLES.find((r) => r.id === role)?.label}）
-        </p>
+        <p className="rv-confirm-name">{name.trim()}</p>
         <p className="rv-notice">自分の作品以外に投票してくださいね。</p>
         {error && <p role="alert" className="rv-error">{error}</p>}
         <div className="nd-cta">
@@ -171,7 +159,7 @@ export default function VoteForm({ works, isTest }: { works: VoteWork[]; isTest:
   return (
     <>
       <h1 ref={headingRef} tabIndex={-1} className="nd-hero-title craft-misprint rv-heading">投票する</h1>
-      <p className="rv-help">部門はここで変えられます。作品ごとに、ひとことコメントを書いてください。</p>
+      <p className="rv-help">選んだ作品にひとことコメントを書いて、最後に名前を入れてください。</p>
       <p className="rv-notice">自分の作品以外に投票してくださいね。</p>
 
       <form
@@ -192,27 +180,13 @@ export default function VoteForm({ works, isTest }: { works: VoteWork[]; isTest:
                   // eslint-disable-next-line @next/next/no-img-element
                   <img src={thumb} alt="" width={96} height={54} />
                 )}
-                <h2>{w.title}</h2>
+                <div>
+                  <p className="rv-item-dept">{departmentLabel(w.entry)}</p>
+                  <h2>{w.title}</h2>
+                </div>
               </div>
-
-              <p className="rv-label">投票する部門（1部門{MAX_PER_DEPARTMENT}作品まで）</p>
-              <DepartmentButtons workId={w.id} title={w.title} entry={w.entry} keepEmpty />
 
               <label className="rv-label" htmlFor={commentId}>作った人へのコメント</label>
-              <div className="rv-starters">
-                {QUICK_CHIPS.map((c) => (
-                  <button
-                    key={c.label}
-                    type="button"
-                    onClick={() => {
-                      setComment(w.id, withStarter(commentOf(w.id), c.starter));
-                      document.getElementById(commentId)?.focus();
-                    }}
-                  >
-                    {c.label}
-                  </button>
-                ))}
-              </div>
               <textarea
                 id={commentId}
                 rows={3}
@@ -243,15 +217,6 @@ export default function VoteForm({ works, isTest }: { works: VoteWork[]; isTest:
             onChange={(e) => setName(e.target.value)}
           />
           <p className="rv-small">名前はスタッフの確認だけに使います。作品を作った人には見えません。コメントには、名前や学校名などを書かないでね。</p>
-          <fieldset className="rv-roles">
-            <legend className="rv-label">あなたは？</legend>
-            {VOTER_ROLES.map((r) => (
-              <label key={r.id}>
-                <input type="radio" name="role" value={r.id} checked={role === r.id} onChange={() => setRole(r.id)} />
-                <span>{r.label}</span>
-              </label>
-            ))}
-          </fieldset>
         </section>
 
         {missing.length > 0 && (
