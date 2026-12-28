@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { notFound } from 'next/navigation';
+import { notFound, redirect } from 'next/navigation';
 import { Sparkles, ArrowLeft, Calendar } from 'lucide-react';
 import ExhibitionShell from '@/components/exhibition/ExhibitionShell';
 import LiteYouTube from '@/components/exhibition/LiteYouTube';
@@ -15,6 +15,7 @@ import {
 import { formatWorkDate } from '@/lib/exhibition/date';
 import { buildAuthorComment } from '@/lib/exhibition/authorComment';
 import type { Work } from '@/lib/exhibition/types';
+import { TEST_SLUG, VOTE_SLUG, WORKS_PATH } from '@/lib/robotVote/config';
 
 export const dynamic = 'force-dynamic';
 
@@ -41,6 +42,8 @@ function coverImage(work: Work): string | null {
 
 export default async function WorksListPage(props: { params: Promise<{ slug: string }> }) {
   const params = await props.params;
+  // このページは作者名を表示する。投票つきの発表会は参加者名を出さない決まりなので、専用ページへ送る
+  if (params.slug === VOTE_SLUG || params.slug === TEST_SLUG) redirect(WORKS_PATH);
   const exhibition = await fetchExhibitionBySlug(params.slug).catch(() => null);
   if (!exhibition) notFound();
   const works = await fetchWorks(exhibition.id);
