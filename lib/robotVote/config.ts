@@ -5,7 +5,7 @@ export const TEST_SLUG = 'robot-2026-12-test';
 export const WORKS_PATH = '/futurecraft/RobotPresentation2612';
 export const VOTE_PATH = `${WORKS_PATH}/vote`;
 
-export const VOTE_OPENS_AT = '2027-01-01T00:00:00+09:00';
+export const VOTE_OPENS_AT = '2026-12-28T00:00:00+09:00'; // 1/1 の予定を前倒し
 export const VOTE_CLOSES_AT = '2027-01-18T00:00:00+09:00'; // 1/17 いっぱい
 export const MAX_PER_DEPARTMENT = 2;
 export const COMMENT_MAX = 500;

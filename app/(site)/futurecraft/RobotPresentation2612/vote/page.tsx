@@ -46,7 +46,7 @@ export default async function Page() {
             <>
               <h1 className="nd-hero-title craft-misprint">投票ページ</h1>
               <p className="rv-phase">
-                {phase === 'before' && '投票は1/1（金）からです。'}
+                {phase === 'before' && '投票はもうすぐ始まります。'}
                 {phase === 'closed' && '投票は1/17（日）で終了しました。結果発表は1/22（金）の予定です。'}
                 {phase === 'open' && 'ページを読み込めませんでした。少し時間をおいて、もう一度開いてください。'}
               </p>

@@ -83,7 +83,7 @@ function BackLink() {
 
 function PhaseNote({ phase }: { phase: VotePhase }) {
   if (phase === 'before') {
-    return <p className="rv-phase">投票は <strong>1/1（金）</strong>から！ それまでは作品を見て待っていてね。</p>;
+    return <p className="rv-phase">投票はもうすぐ始まります！ それまでは作品を見て待っていてね。</p>;
   }
   if (phase === 'closed') {
     return <p className="rv-phase">投票は終了しました。たくさんの投票ありがとうございました！<br />結果発表は <strong>1/22（金）</strong>の予定です。</p>;
@@ -96,7 +96,7 @@ function PhaseNote({ phase }: { phase: VotePhase }) {
         <li>「投票に進む」から、コメントと名前を書いて投票する</li>
       </ol>
       <p className="rv-howto-note">自分の作品以外に投票してくださいね。</p>
-      <p className="rv-howto-period">投票期間：1/1（金）〜1/17（日）</p>
+      <p className="rv-howto-period">投票期間：1/17（日）まで</p>
     </div>
   );
 }
@@ -223,7 +223,7 @@ export default async function RobotWorks2612Content({ seed }: { seed: string }) 
             </>
           ) : (
             <>
-              <p className="rv-phase">ただいま作品の準備中です。投票は <strong>1/1（金）</strong>からの予定です。楽しみに待っていてね！</p>
+              <p className="rv-phase">作品を読み込めませんでした。少し時間をおいて、もう一度開いてください。</p>
               <DepartmentsImage />
             </>
           )}
