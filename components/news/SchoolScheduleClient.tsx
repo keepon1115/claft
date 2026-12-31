@@ -24,18 +24,17 @@ function todayJST() {
 }
 
 export default function SchoolScheduleClient({ months, courseDates, closed, events, notes }: Props) {
-  const years = useMemo(() => Array.from(new Set(months.map((m) => Number(m.slice(0, 4))))), [months]);
+  const years = useMemo(() => Array.from(new Set(months.map((m) => Number(m.slice(0, 4))))).sort((a, b) => b - a), [months]); // 新しい年が先頭
   const [today, setToday] = useState<{ y: number; m: number; d: number } | null>(null);
   const [year, setYear] = useState(years[0]);
   const [clsId, setClsId] = useState(SCHOOL_CLASSES[0].id);
   const [pick, setPick] = useState<string | null>(null);
 
-  // 今日は端末側で決める（ISRのHTMLに古い「今日」を焼き込まないため）
+  // 今日は端末側で決める（ISRのHTMLに古い「今日」を焼き込まないため）。
+  // 最初に出す年は、今日の日付に関係なくいちばん新しい年
   useEffect(() => {
-    const t = todayJST();
-    setToday(t);
-    if (years.includes(t.y)) setYear(t.y);
-  }, [years]);
+    setToday(todayJST());
+  }, []);
 
   useEffect(() => {
     if (!today) return;
@@ -65,7 +64,7 @@ export default function SchoolScheduleClient({ months, courseDates, closed, even
         <header className={s.header}>
           <div className={s.school}>エジソンアカデミー本校 ／ CLAFT</div>
           <h1 className={s.h1}>
-            <span className={s.mk}>スクール予定表</span>
+            <span className={s.mk}>{year}年 スクール予定表</span>
           </h1>
           {years.length > 1 && (
             <div className={s.years}>
