@@ -320,8 +320,10 @@ const page4 = `
       <p class="loop-echo">${LOOP_ECHO}</p>
     </div>
     <div class="practical">
+      <div class="practical-text">
       <p class="practical-note">${STATIONS[0].note}</p>
-      <p class="practical-placeholder">教室名・住所・料金など【要確認】</p>
+      <p class="practical-info">ロボットプログラミング教室 キープオン（エジソンアカデミー本校）<br>〒581-0066 大阪府八尾市北亀井町3丁目2-21<br>株式会社アーテック内<br>CLAFT通学 月額7,700円（税込）</p>
+      </div>
       <div class="cta-block">
         ${qrPlaceholder('qr-cta', CTA_URL)}
         <p class="cta-caption">${CTA_TEXT}</p>
@@ -336,6 +338,7 @@ const css = `
 @font-face { font-family:'Noto Sans JP'; font-weight:500; font-display:swap; src:url('assets/fonts/noto-500.woff2') format('woff2'); }
 @font-face { font-family:'Noto Sans JP'; font-weight:700; font-display:swap; src:url('assets/fonts/noto-700.woff2') format('woff2'); }
 @font-face { font-family:'Noto Sans JP'; font-weight:900; font-display:swap; src:url('assets/fonts/noto-900.woff2') format('woff2'); }
+@font-face { font-family:'Noto Practical'; font-weight:700; font-display:swap; src:url('assets/fonts/noto-practical.woff2') format('woff2'); }
 @font-face { font-family:'Zen Maru Gothic'; font-weight:400; font-display:swap; src:url('assets/fonts/zen-400.woff2') format('woff2'); }
 @font-face { font-family:'Zen Maru Gothic'; font-weight:500; font-display:swap; src:url('assets/fonts/zen-500.woff2') format('woff2'); }
 @font-face { font-family:'Zen Maru Gothic'; font-weight:700; font-display:swap; src:url('assets/fonts/zen-700.woff2') format('woff2'); }
@@ -753,7 +756,7 @@ html, body {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 14mm;
+  gap: 8mm;
 }
 
 .practical-note {
@@ -762,19 +765,18 @@ html, body {
   font-weight: 700;
   color: #2c2620;
 }
-.practical-placeholder {
+.practical-text { flex: 1; min-width: 0; }
+.practical-info {
   margin: 0;
-  font-size: 9.5pt;
+  font-family: 'Noto Practical', 'Noto Sans JP', sans-serif;
+  font-size: 9pt;
   font-weight: 700;
-  color: #b5a68f;
-  padding: 6px 10px;
-  border: 1.5px dashed #cbbfa8;
-  border-radius: 6px;
-  display: inline-block;
+  line-height: 1.75;
+  color: #2c2620;
 }
 
 .cta-block { flex: none; display: flex; align-items: center; gap: 12px; }
-.cta-caption { margin: 0; max-width: 28mm; font-size: 9pt; font-weight: 900; line-height: 1.4; color: #2c2620; }
+.cta-caption { margin: 0; white-space: nowrap; font-size: 9pt; font-weight: 900; line-height: 1.4; color: #2c2620; }
 
 @media print {
   html, body { background: none; }

@@ -29,5 +29,6 @@ export const kanjiEntries: KanjiEntry[] = [
     reason:
       'ロボットプログラミングだけでなく、いろいろな方面の学びを拡げて、みんなが楽しく学べるスクールにしていきたいです。自然に広がるのを待つのではなく、「とりあえずやってみよう」と飛び込んで、自分の手で拡げていく1年にします。',
     staff: '悟',
+    video: { label: '動画で見る', href: 'https://www.youtube.com/watch?v=GtIkymp3kLs&t=2248s' },
   },
 ];
