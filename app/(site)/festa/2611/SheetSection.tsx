@@ -4,7 +4,7 @@ import LiteYouTube from "@/components/exhibition/LiteYouTube";
 
 /* ============================================================
    PR動画「やりたいことを、やり続ける。」と、動画の横に置いた展示シート（A4横・表裏）の Web 版
-   - シートの元データ：C:\dev\claft-voice\flyer\flyer.html（文言はここと同じにそろえる）
+   - シートの元データ：C:\dev\claft-flyer\flyer\flyer.html（文言はここと同じにそろえる）
    - 表＝朝（いってらっしゃい）→ craft-paper、裏＝夕方（おかえり）→ craft-paper--warm
    - 4つの場の色は「色の家族」（PBL水色・Yononaka橙・試す場紫・キャリア面談緑）。このセクションの中だけで使う
    - 画像：public/assets/festa/2611/sheet/

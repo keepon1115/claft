@@ -10,3 +10,23 @@ out
 
 # メンバーストーリー管理シート（非公開メモを含む）
 *.xlsx
+
+# --- 自動バックアップ用（共通） ---
+node_modules/
+.next/
+.venv/
+__pycache__/
+*.pyc
+!.env*.example
+*.pem
+*.key
+secrets/
+service_account*.json
+*個人情報*
+.codex-attachments/
+desktop.ini
+.DS_Store
+*.log
+/output/
+/tmp/
+/print/*.png

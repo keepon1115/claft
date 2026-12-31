@@ -67,7 +67,7 @@ const IMG: Record<string, string | undefined> = {
   d2LeverSlide: '/assets/mujinto/d2-lever-slide.jpg', // F2 スライド p59
   d2PulleySlide: '/assets/mujinto/d2-pulley-slide.jpg', // F2 スライド p60
   d2NextSlide: '/assets/mujinto/d2-next-slide.jpg', // G スライド p63
-  // 3日目（12/12）。スライドは Canva「DAY3」を output/mujinto-d4/ に全ページ書き出した番号
+  // 3日目（12/12）。スライドは Canva「DAY3」を C:/dev/claft-content/mujinto-d4/ に全ページ書き出した番号
   d3Room: '/assets/mujinto/d3-room.jpg', // D3-01 当日写真
   d3FruitAnswersSlide: '/assets/mujinto/d3-fruit-answers-slide.jpg', // D3-01 スライド p7
   d3WayHomeSlide: '/assets/mujinto/d3-way-home-slide.jpg', // D3-02 スライド p26

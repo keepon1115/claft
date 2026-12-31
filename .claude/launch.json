@@ -1,0 +1,42 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "claft-hp",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "run",
+        "dev",
+        "--",
+        "--webpack"
+      ],
+      "port": 3002
+    },
+    {
+      "name": "otoshidama-app",
+      "runtimeExecutable": "python",
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "4127",
+        "--bind",
+        "127.0.0.1",
+        "--directory",
+        "C:/dev/otoshidama-2027/app"
+      ],
+      "port": 4127,
+      "url": "http://127.0.0.1:4127"
+    },
+    {
+      "name": "make-room",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "--prefix",
+        "C:/dev/make-room",
+        "run",
+        "dev"
+      ],
+      "port": 3010
+    }
+  ]
+}
