@@ -19,6 +19,7 @@ const STATIC_PATHS = [
   '/news',
   '/monthly',
   '/monthly/1st-anniversary',
+  '/monthly/kanji-2027',
   '/student-story',
   '/claft-hope',
   '/career',
