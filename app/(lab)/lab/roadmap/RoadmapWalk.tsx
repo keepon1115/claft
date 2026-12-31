@@ -18,8 +18,8 @@ type Station = {
   bg: string;
   lines: Line[];
   note?: string;
-  cta: string;
-  ctaHref: string;
+  cta?: string;
+  ctaHref?: string;
 };
 
 type ThemeName = 'red' | 'orange' | 'yellow' | 'green' | 'turquoise' | 'blue' | 'violet';
@@ -266,8 +266,6 @@ const STATIONS: Station[] = [
         text: '大人が決めた「職業」に子どもを当てはめるんじゃなくて、その子の「個性」から社会の仕事を逆引きしていくアプローチがあるんですね。自分の強みを自覚した子は強いですね。「将来こんなことやってみたい！」と目を輝かせて話す姿に、未来が明るくなりました！みなさんのお仕事インタビューも、仕事への興味が湧いてとてもいいですね！',
       },
     ],
-    cta: 'お仕事マップを見てみる',
-    ctaHref: '/lab/jobmap',
   },
   {
     n: '⑦',
@@ -573,15 +571,17 @@ export function RoadmapWalk() {
 
                 {station.note && <p className="roadmap-note">{station.note}</p>}
 
-                <a
-                  className="roadmap-cta"
-                  href={station.ctaHref}
-                  target={isExternalHref(station.ctaHref) ? '_blank' : undefined}
-                  rel={isExternalHref(station.ctaHref) ? 'noopener noreferrer' : undefined}
-                >
-                  {station.cta}
-                  <ArrowRight aria-hidden="true" />
-                </a>
+                {station.ctaHref && (
+                  <a
+                    className="roadmap-cta"
+                    href={station.ctaHref}
+                    target={isExternalHref(station.ctaHref) ? '_blank' : undefined}
+                    rel={isExternalHref(station.ctaHref) ? 'noopener noreferrer' : undefined}
+                  >
+                    {station.cta}
+                    <ArrowRight aria-hidden="true" />
+                  </a>
+                )}
               </article>
             );
           })}

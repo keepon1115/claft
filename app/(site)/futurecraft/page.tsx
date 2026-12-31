@@ -308,48 +308,6 @@ export default function FuturecraftPage() {
         </div>
       </Section>
 
-      {/* ===== 地域課題解決 ===== */}
-      <Section>
-        <div className="hp-section-head" style={{ marginBottom: '18px' }}>
-          <SectionTitle variant={3} lineColor="var(--violet)">
-            地域課題解決
-          </SectionTitle>
-        </div>
-
-        <p className="cd-hero-lead" style={{ marginBottom: '32px', color: 'var(--ink-600)' }}>
-          「今の社会の課題は？」から"自分にできること"へ。地域と連携した実践プロジェクト。
-        </p>
-
-        <article
-          className="craft-paper craft-tilt craft-lift reveal"
-          style={{ '--accent-rgb': 'var(--violet-rgb)', '--tape-rgb': 'var(--violet-rgb)', '--rot': '-0.5deg' } as CSSProperties}
-        >
-          <span className="craft-tape craft-tape--violet" aria-hidden="true" />
-
-          <div className="cd-photo craft-photo" style={{ margin: '0 0 4px', transform: 'none' }}>
-            <img src="/assets/futurecraft/social_01.jpg" alt="地域課題解決の取り組み" />
-            <span className="cd-photo-badge">今後実施予定</span>
-          </div>
-
-          <div style={{ padding: '20px 24px 24px' }}>
-            <h3 className="cd-card-title" style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '12px' }}>
-              <span style={{ color: 'rgb(var(--accent-rgb))' }} aria-hidden="true">
-                <DoodleIcon name="leaf" size={28} />
-              </span>
-              地域と連携した実践
-            </h3>
-
-            <p style={{ margin: '0 0 16px', fontSize: 'var(--text-base)', lineHeight: 'var(--leading-relaxed)', color: 'var(--ink-700)' }}>
-              自治体・企業・団体と協働し、実社会で試すプロジェクト。地域が抱える実際の課題に向き合い、自分たちのアイデアで解決に挑戦します。
-            </p>
-
-            <p className="cd-tip">
-              <strong>Coming Soon:</strong> 地域の企業や団体と連携した、実践的なプロジェクトを準備中です。詳細が決まり次第お知らせします。
-            </p>
-          </div>
-        </article>
-      </Section>
-
       {/* ===== その他発表会やイベント ===== */}
       <Section>
         <div className="hp-section-head" style={{ marginBottom: '18px' }}>

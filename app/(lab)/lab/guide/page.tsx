@@ -64,10 +64,10 @@ export default function GuidePage() {
         </div>
 
         <div className="lab-card">
-          <h3><span aria-hidden="true">🔔</span>プッシュ通知とホーム画面追加</h3>
+          <h3><span aria-hidden="true">📱</span>ホーム画面に追加</h3>
           <p>
-            新しいイベントの募集を見逃さないように、<Link href="/lab/settings" style={{ fontWeight: 700, color: 'var(--green-deep)', textDecoration: 'underline' }}>設定</Link>から
-            通知をONに。スマホのホーム画面に追加すると、アプリのようにすぐ開けます。
+            スマホのホーム画面に追加すると、アプリのようにすぐ開けます。
+            やり方は<Link href="/lab/settings" style={{ fontWeight: 700, color: 'var(--green-deep)', textDecoration: 'underline' }}>設定</Link>にあります。
           </p>
         </div>
       </main>

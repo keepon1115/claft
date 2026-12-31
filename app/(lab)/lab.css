@@ -855,56 +855,6 @@
   list-style: decimal; /* HP側globalsのリストリセットを打ち消す */
 }
 
-/* ====== トグルスイッチ ====== */
-.lab-toggle-row {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 10px;
-  background: var(--card);
-  border: 1.5px solid var(--line);
-  border-radius: 14px;
-  padding: 13px 14px;
-  margin-bottom: 10px;
-}
-.lab-toggle-row .t-label {
-  font-size: 14px;
-  font-weight: 700;
-  color: var(--navy);
-}
-.lab-toggle-row .t-desc {
-  display: block;
-  font-size: 11px;
-  font-weight: 400;
-  color: #9c8e72;
-  margin-top: 2px;
-}
-.lab-switch {
-  width: 46px;
-  height: 26px;
-  border-radius: 20px;
-  background: #d8cba8;
-  position: relative;
-  border: none;
-  cursor: pointer;
-  flex-shrink: 0;
-  transition: background 0.15s;
-}
-.lab-switch::after {
-  content: '';
-  width: 20px;
-  height: 20px;
-  border-radius: 50%;
-  background: #fff;
-  position: absolute;
-  top: 3px;
-  left: 3px;
-  transition: left 0.15s;
-  box-shadow: 0 1px 3px #0003;
-}
-.lab-switch[aria-checked='true'] { background: var(--green); }
-.lab-switch[aria-checked='true']::after { left: 23px; }
-
 /* ====== ストーリービューア（全画面） ====== */
 .lab-sv {
   flex: 1;

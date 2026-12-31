@@ -3,12 +3,14 @@
 // - 休校日: Googleカレンダー「キープオン予定」の終日予定で、タイトルが「休校」で始まるもの
 //           （JSON の休みと合わせて表示する）
 // - イベント（青い下線）: キープオン予定（エジソン・CLAFTのみCLAFT予定も含む）の「休校」以外の予定
-// - イベントカレンダー画像: Googleドライブの画像。下の EVENT_IMAGE_DRIVE_ID にファイルIDを入れる。
-//   差し替えはドライブで「版を管理 → 新しい版をアップロード」（ファイルIDが変わらないので、コード変更不要）
+// - イベントカレンダー画像: public/assets/schedule/ に置き、下の EVENT_IMAGES に「年: パス」で足す。
+//   その年を表示しているときだけ出る。
 
 import schedule from '@/data/school-schedule.json';
 
-export const EVENT_IMAGE_DRIVE_ID = '';
+export const EVENT_IMAGES: Record<number, string> = {
+  2027: '/assets/schedule/event-calendar-2027.webp',
+};
 
 export type Course = { id: string; label: string; name: string; time: string; color: string };
 export type SchoolClass = {

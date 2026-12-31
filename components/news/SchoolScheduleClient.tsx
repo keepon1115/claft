@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
-import { HOLIDAYS, SCHOOL_CLASSES, EVENT_IMAGE_DRIVE_ID } from '@/lib/schoolSchedule';
+import { HOLIDAYS, SCHOOL_CLASSES, EVENT_IMAGES } from '@/lib/schoolSchedule';
 import s from './SchoolSchedule.module.css';
 
 type Props = {
@@ -77,11 +77,13 @@ export default function SchoolScheduleClient({ months, courseDates, closed, even
           )}
         </header>
 
-        {EVENT_IMAGE_DRIVE_ID && (
+        {EVENT_IMAGES[year] && (
           <figure className={s.event}>
             <span className={`${s.tape} ${s.tapeYellow}`} />
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={`https://lh3.googleusercontent.com/d/${EVENT_IMAGE_DRIVE_ID}=w1600`} alt="イベントカレンダー" />
+            <a href={EVENT_IMAGES[year]} target="_blank" rel="noopener noreferrer" aria-label={`${year}年のイベントカレンダーを大きく見る`}>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={EVENT_IMAGES[year]} width={1280} height={720} alt={`${year}年のイベントカレンダー。毎月のYononakaとSTEAMイベントのほか、スクールフェスタは3・7・11月、なんでも展示会は2・10月、ロボット発表会は4・8・12月`} />
+            </a>
           </figure>
         )}
 

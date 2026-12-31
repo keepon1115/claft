@@ -1,19 +1,15 @@
 import type { Metadata } from 'next';
 import { LabPageHeader } from '@/components/lab/LabPageHeader';
-import { NotificationSettings } from '@/components/lab/NotificationSettings';
 
 export const metadata: Metadata = { title: '設定 | キープオンラボ' };
 
-// ⑦ 設定：プッシュ通知トグル＋ホーム画面追加の案内
+// ⑦ 設定：ホーム画面追加の案内
 export default function SettingsPage() {
   return (
     <>
       <LabPageHeader title="設定" />
       <main className="lab-page-body">
-        <h2 className="lab-feed-h">通知</h2>
-        <NotificationSettings />
-
-        <h2 className="lab-feed-h" style={{ marginTop: 24 }}>ホーム画面に追加</h2>
+        <h2 className="lab-feed-h">ホーム画面に追加</h2>
         <div className="lab-card">
           <h3><span aria-hidden="true">📱</span>iPhone（Safari）の場合</h3>
           <ol>

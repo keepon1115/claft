@@ -151,7 +151,6 @@ const relatedContents: {
   buttonLink: string;
   accentRgb: string;
   tapeClass: string;
-  enabled: boolean;
 }[] = [
   {
     id: 1,
@@ -162,8 +161,7 @@ const relatedContents: {
     buttonText: 'YouTubeで見る',
     buttonLink: 'https://www.youtube.com/playlist?list=PLg8PlJHz4ogs0wfyxguL7TCkwg_3GGeEz',
     accentRgb: 'var(--pink-rgb)',
-    tapeClass: 'craft-tape--pink',
-    enabled: true
+    tapeClass: 'craft-tape--pink'
   },
   {
     id: 2,
@@ -174,19 +172,7 @@ const relatedContents: {
     buttonText: 'Podcastで聴く',
     buttonLink: 'https://podcasts.apple.com/jp/podcast/yononaka-radio/id1766887467',
     accentRgb: 'var(--brand-rgb)',
-    tapeClass: '',
-    enabled: true
-  },
-  {
-    id: 3,
-    title: '創造的対話カードゲーム（Coming Soon）',
-    description: '※準備中です',
-    image: '/assets/yononaka/cardgame.jpg',
-    buttonText: 'Coming Soon',
-    buttonLink: '',
-    accentRgb: 'var(--violet-rgb)',
-    tapeClass: 'craft-tape--violet',
-    enabled: false
+    tapeClass: ''
   }
 ];
 
@@ -494,26 +480,16 @@ export default function YononakaPage(){
               <h3 className="cd-card-title">{content.title}</h3>
               <p style={{ margin: '0 0 20px' }}>{content.description}</p>
 
-              {content.enabled ? (
-                <a
-                  href={content.buttonLink}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="craft-sticker"
-                  style={{ background: 'rgb(var(--accent-rgb))' }}
-                >
-                  {content.buttonText}
-                  <ArrowRightDoodle width={22} />
-                </a>
-              ) : (
-                <button
-                  disabled
-                  className="craft-sticker"
-                  style={{ background: 'rgba(92, 77, 42, 0.25)', cursor: 'not-allowed' }}
-                >
-                  {content.buttonText}
-                </button>
-              )}
+              <a
+                href={content.buttonLink}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="craft-sticker"
+                style={{ background: 'rgb(var(--accent-rgb))' }}
+              >
+                {content.buttonText}
+                <ArrowRightDoodle width={22} />
+              </a>
             </article>
           ))}
         </div>
